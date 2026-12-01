@@ -10,7 +10,18 @@ def g(r, p):
         r = r[k]
     return r
 r = json.load(open(sys.argv[1])); suite = "--recipe" in sys.argv and sys.argv[sys.argv.index("--recipe") + 1] == "suite"
-terms = sha(canon({"accepted": g(r, "offer.accepted"), "resource": g(r, "offer.resource")})) if suite else sha(canon(g(r, "offer.accepted")))
+mode = sys.argv[sys.argv.index("--recipe") + 1] if "--recipe" in sys.argv else "ours"
+if mode == "deployed":   # ask the deployed POST /payment-receipt for offer_digest (Exhibit 3 verdict as the carrier)
+    import os, urllib.request
+    fx = json.load(open(os.environ["EX3_FIXTURE"]))
+    q = json.dumps({"event": fx["review_response"]["proof"]["event"], "args": fx["args"],
+                    "accepted": g(r, "offer.accepted"), "resource": g(r, "offer.resource")}).encode()
+    rq = urllib.request.Request(os.environ.get("RECEIPT_URL", "https://api.babyblueviper.com/payment-receipt"), data=q,
+                                headers={"content-type": "application/json", "User-Agent": "x402join-run/1"})
+    resp = json.loads(urllib.request.urlopen(rq, timeout=60).read())
+    terms = (resp.get("receipt") or resp).get("offer_digest")
+else:
+    terms = sha(canon({"accepted": g(r, "offer.accepted"), "resource": g(r, "offer.resource")})) if suite else sha(canon(g(r, "offer.accepted")))
 L = g(r, "settlement.ledger"); fac = g(r, "settlement.facilitator.transaction")
 checks = [
   ("offer_digest_mismatch", "R", terms != g(r, "offer.digest")),                       # terms_hash recompute

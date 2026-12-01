@@ -17,7 +17,13 @@ PYTHONPATH=packaging python3 corpora/vectors-x402-evidence-join/check_vectors.py
 
 Output: `run_ours.txt`, `run_suite.txt`.
 
-## Results
+## Rerun 2026-12-01 against the deployed endpoint
+
+`POST /payment-receipt` now also takes the `accepted` requirement and `resource` object and returns `offer_digest` (the suite's `{accepted, resource}` recipe) next to `accepted_terms_hash` (ours), deployed at invinoveritas f827c149. `verifier_deployed.sh` asks the live endpoint for the offer digest of each case (Exhibit 3's signed verdict is only the carrier the endpoint requires) and applies the other checks as before.
+
+**Deployed: 12 of 17 match** (`run_deployed.txt`). The 5 that do not are the same five requirements the verifier does not evaluate (table below), answered `accepted` by the three-output contract, so they read as not evaluated.
+
+## First run (before the endpoint change)
 
 **With our deployed recipe: 0 of 17 match.** Every case stops at `offer_digest_mismatch`. Our `terms_hash` is sha256 over the canonical accepted requirement alone; the suite's offer digest covers `{accepted, resource}`. We bind the resource URL separately (in the verdict's bound args and in `request_hash`), so the binding exists, but the digest does not interoperate with this suite as deployed.
 
