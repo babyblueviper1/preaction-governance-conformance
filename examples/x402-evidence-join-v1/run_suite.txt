@@ -1,0 +1,6 @@
+seller-key-outside-domain: expected {'decision': 'rejected', 'reason': 'seller_key_not_domain_bound'}, got {'decision': 'accepted', 'reason': 'join_holds'}
+payer-not-signer: expected {'decision': 'rejected', 'reason': 'payer_not_authorization_signer'}, got {'decision': 'accepted', 'reason': 'join_holds'}
+receipt-names-other-offer: expected {'decision': 'rejected', 'reason': 'receipt_names_other_offer'}, got {'decision': 'accepted', 'reason': 'join_holds'}
+receipt-omits-offer-digest: expected {'decision': 'indeterminate', 'reason': 'receipt_offer_unbound'}, got {'decision': 'accepted', 'reason': 'join_holds'}
+fulfilment-not-met: expected {'decision': 'rejected', 'reason': 'fulfilment_not_met'}, got {'decision': 'accepted', 'reason': 'join_holds'}
+answered 17 of 17 cases

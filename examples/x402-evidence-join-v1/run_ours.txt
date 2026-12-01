@@ -1,0 +1,17 @@
+evm-exact-join: expected {'decision': 'accepted', 'reason': 'join_holds'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+solana-exact-join: expected {'decision': 'accepted', 'reason': 'join_holds'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+evm-exact-join-fulfilment-met: expected {'decision': 'accepted', 'reason': 'join_holds'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+seller-key-outside-domain: expected {'decision': 'rejected', 'reason': 'seller_key_not_domain_bound'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+payment-for-other-offer: expected {'decision': 'rejected', 'reason': 'payment_not_for_offer'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+payer-not-signer: expected {'decision': 'rejected', 'reason': 'payer_not_authorization_signer'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+payee-swapped: expected {'decision': 'rejected', 'reason': 'payee_not_offer_payee'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+amount-short: expected {'decision': 'rejected', 'reason': 'amount_not_offer_amount'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+receipt-names-other-offer: expected {'decision': 'rejected', 'reason': 'receipt_names_other_offer'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+receipt-omits-offer-digest: expected {'decision': 'indeterminate', 'reason': 'receipt_offer_unbound'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+no-transaction-reference: expected {'decision': 'indeterminate', 'reason': 'settlement_reference_missing'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+facilitator-success-ledger-reverted: expected {'decision': 'rejected', 'reason': 'settlement_conflict'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+ledger-pays-other-address: expected {'decision': 'rejected', 'reason': 'ledger_transfer_not_offer_terms'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+facilitator-only-settlement: expected {'decision': 'indeterminate', 'reason': 'settlement_asserted_by_facilitator_only'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+delivered-body-differs: expected {'decision': 'rejected', 'reason': 'delivery_digest_mismatch'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+fulfilment-not-met: expected {'decision': 'rejected', 'reason': 'fulfilment_not_met'}, got {'decision': 'rejected', 'reason': 'offer_digest_mismatch'}
+answered 17 of 17 cases
