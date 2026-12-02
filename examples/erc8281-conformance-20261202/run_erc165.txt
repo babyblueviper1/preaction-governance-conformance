@@ -1,0 +1,4 @@
+supportsInterface(0xb5c645bd): {'code': 3, 'message': 'execution reverted'}
+supportsInterface(0x01ffc9a7): {'code': 3, 'message': 'execution reverted'}
+runtime code 279 bytes, sha256 26c66a1c0b8357742007a4dd14c597a906c89e040e8647b61d9450053a7d5785
+contains Recorded topic-0: True | PUSH4 record(bytes32) selector 0xb5c645bd: True | PUSH4 supportsInterface 0x01ffc9a7: False

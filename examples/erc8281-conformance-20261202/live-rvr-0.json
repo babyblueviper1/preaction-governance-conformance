@@ -1,0 +1,93 @@
+{
+  "envelope": {
+    "version": "erc8281/1",
+    "digest": "0x14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+    "hash_function": "sha2-256",
+    "chain_id": "84532",
+    "contract": "0x0963Fd33DF80c94360F2DC22e5c09517AeE7ED5c",
+    "tx_hash": "0xf2e1f6c085768b4e3d60463717d52bb2a338803a74a4cfd48aea5738d2595ddd",
+    "block_number": "41658348",
+    "receipt_log_position": "0",
+    "committer": "0xdb061866fb40ea42778A86D0fa987946FD8AB0D3",
+    "block_hash": "0x33c95ee00e6ecc1c0a1110e11a9027d6a7368469f3d411ec7b4c345c1115706d"
+  },
+  "snapshot": {
+    "schema": "rvr.erc8281.receipt-snapshot.v0",
+    "snapshotAssurance": "COMMITTED_RECEIPT_SNAPSHOT",
+    "chainId": "84532",
+    "transactionHash": "0xf2e1f6c085768b4e3d60463717d52bb2a338803a74a4cfd48aea5738d2595ddd",
+    "blockNumber": "41658348",
+    "blockHash": "0x33c95ee00e6ecc1c0a1110e11a9027d6a7368469f3d411ec7b4c345c1115706d",
+    "status": "SUCCESS",
+    "logs": [
+      {
+        "address": "0x0963fd33df80c94360f2dc22e5c09517aee7ed5c",
+        "topics": [
+          "0xdca60c2087041cbb12d9a57628c6cad28ecbd0437e47c7ab6c3aa6e162bf4497",
+          "0x14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+          "0x000000000000000000000000db061866fb40ea42778a86d0fa987946fd8ab0d3"
+        ],
+        "logIndex": "142"
+      }
+    ]
+  },
+  "receipt": {
+    "claimDigest": "2a933c3072c091bea950b1c0223776bd54dd40a0114ab3f7bdfc694122fd6640",
+    "evidenceSetDigest": "ee2a13f72b15775bf45c5c4e8bd32d4275fcc6ef1911feadb15651f45b5364de",
+    "verificationProfileDigest": "cb7cc9ab4e544a56c0272a260990152f4af4060f2977a8550ecc3e6f14e5de6a",
+    "outcome": "VERIFIED",
+    "reasonCode": "rvr.erc8281.v0.commitment_verified",
+    "resultDigest": "a8e7d88b68f089d46da9974fedb4dce6db4812495166ee2933fbba7b9de8f279"
+  },
+  "result": {
+    "schema": "rvr.canonical-result.erc8281-committed-receipt-snapshot.v0",
+    "proposition": "rvr.erc8281.v0.observation_commitment_at_committed_receipt_snapshot",
+    "outcome": "VERIFIED",
+    "reasonCode": "rvr.erc8281.v0.commitment_verified",
+    "evaluation": {
+      "procedure": "ERC8281_RECOMPUTE_COMPARE_CONFIRM_INCLUSION",
+      "snapshotAssurance": "COMMITTED_RECEIPT_SNAPSHOT",
+      "hashFunction": "sha2-256",
+      "observationDigest": "14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+      "envelopeDigest": "14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+      "receiptSnapshotDigest": "45d20176a0da25c9f2d661f81456a0ccdedf6661fdc3cdbd5d55a850e75c9179",
+      "chainId": "84532",
+      "transactionHash": "0xf2e1f6c085768b4e3d60463717d52bb2a338803a74a4cfd48aea5738d2595ddd",
+      "blockNumber": "41658348",
+      "blockHash": "0x33c95ee00e6ecc1c0a1110e11a9027d6a7368469f3d411ec7b4c345c1115706d",
+      "receiptLogPosition": "0",
+      "emittingContract": "0x0963fd33df80c94360f2dc22e5c09517aee7ed5c",
+      "onChainDigest": "0x14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+      "committer": "0xdb061866fb40ea42778a86d0fa987946fd8ab0d3"
+    }
+  },
+  "replay": {
+    "recomputationStatus": "REPRODUCED",
+    "reasonCode": "rvr.recompute.identical",
+    "evaluationPerformed": true,
+    "verificationOutcome": "VERIFIED",
+    "verificationReasonCode": "rvr.erc8281.v0.commitment_verified",
+    "canonicalResult": {
+      "schema": "rvr.canonical-result.erc8281-committed-receipt-snapshot.v0",
+      "proposition": "rvr.erc8281.v0.observation_commitment_at_committed_receipt_snapshot",
+      "outcome": "VERIFIED",
+      "reasonCode": "rvr.erc8281.v0.commitment_verified",
+      "evaluation": {
+        "procedure": "ERC8281_RECOMPUTE_COMPARE_CONFIRM_INCLUSION",
+        "snapshotAssurance": "COMMITTED_RECEIPT_SNAPSHOT",
+        "hashFunction": "sha2-256",
+        "observationDigest": "14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+        "envelopeDigest": "14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+        "receiptSnapshotDigest": "45d20176a0da25c9f2d661f81456a0ccdedf6661fdc3cdbd5d55a850e75c9179",
+        "chainId": "84532",
+        "transactionHash": "0xf2e1f6c085768b4e3d60463717d52bb2a338803a74a4cfd48aea5738d2595ddd",
+        "blockNumber": "41658348",
+        "blockHash": "0x33c95ee00e6ecc1c0a1110e11a9027d6a7368469f3d411ec7b4c345c1115706d",
+        "receiptLogPosition": "0",
+        "emittingContract": "0x0963fd33df80c94360f2dc22e5c09517aee7ed5c",
+        "onChainDigest": "0x14cca453684a18c1ef3e1c0b9a7744cfa06942660719bba373ef5fc36208bf73",
+        "committer": "0xdb061866fb40ea42778a86d0fa987946fd8ab0d3"
+      }
+    }
+  }
+}

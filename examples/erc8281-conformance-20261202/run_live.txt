@@ -1,0 +1,3 @@
+https://sepolia.base.org {"valid":true}
+https://base-sepolia-rpc.publicnode.com {"valid":false,"reason":"receipt_not_found"}
+tampered observation {"valid":false,"reason":"digest_mismatch"}
