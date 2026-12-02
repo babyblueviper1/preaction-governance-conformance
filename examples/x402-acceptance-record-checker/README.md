@@ -51,6 +51,20 @@ None changed an expected output; listed so a reader can check them.
 - **AR-33** "signed the subject record" is read as the subject's `signer.publicKey`, whether or not the subject
   authenticated.
 
+## The three reading differences already on record
+
+The package's `conformance/README.md` ("Where the checkers read the text differently") was read only after the 127/127
+run above was frozen. Where this checker falls on each of the three, as the code stands:
+
+- **Which key may verify a JWS offer (AR-29):** any Ed25519 key `trust.issuers` lists for `deliveryIssuer`; the header
+  `kid` is not used to filter. Same as the TypeScript checker.
+- **Unknown members in an offer payload:** verified and digested as transmitted, so such an offer can qualify. Same as
+  the TypeScript checker.
+- **A zero EVM address as receipt payer or payee:** accepted when payer and payee are distinct. Same as the TypeScript
+  and fresh-context checkers.
+
+So on all three this checker sides with the TypeScript reference; none of them is exercised by a vector.
+
 ## Falsification check
 
 A checker that passes everything proves nothing if the harness cannot fail. Breaking one component at a time drops the
