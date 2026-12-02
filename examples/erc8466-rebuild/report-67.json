@@ -1,0 +1,1215 @@
+{
+ "chainId": 4663,
+ "read_at_block": 128525427,
+ "rpc_calls": 6555,
+ "chains": 67,
+ "chains_clean": 67,
+ "reports": [
+  {
+   "agent": 437,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 5,
+   "loans_seen": 5,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 117440093,
+    "toTime": 1795009365,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 462,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 9,
+   "rebuilt_leaves": 596,
+   "loans_seen": 596,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 128509518,
+    "toTime": 1796251347,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 503,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 622,
+   "loans_seen": 622,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123345985,
+    "toTime": 1795650096,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 10,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6206,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 540,
+   "loans_seen": 540,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123367239,
+    "toTime": 1795653759,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 10,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6247,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 492,
+   "loans_seen": 492,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123389483,
+    "toTime": 1795657397,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 10,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6268,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 500,
+   "loans_seen": 500,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123411210,
+    "toTime": 1795660948,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 10,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6394,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 442,
+   "loans_seen": 443,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123433356,
+    "toTime": 1795664503,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 9,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6522,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 99,
+   "loans_seen": 99,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 104436253,
+    "toTime": 1793644947,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6526,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 12,
+   "loans_seen": 12,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 86191546,
+    "toTime": 1791758530,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6565,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 10,
+   "loans_seen": 10,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 104436253,
+    "toTime": 1793644947,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 6574,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 11,
+   "loans_seen": 11,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 86191546,
+    "toTime": 1791758530,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 7641,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 88839077,
+    "toTime": 1792028498,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 7644,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108210726,
+    "toTime": 1794033733,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 7651,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 97871010,
+    "toTime": 1792960890,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8581,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 90372407,
+    "toTime": 1792183378,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8643,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 3,
+   "loans_seen": 3,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 117958897,
+    "toTime": 1795063359,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8658,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 12,
+   "loans_seen": 12,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 124841240,
+    "toTime": 1795848157,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 1,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8679,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 14,
+   "loans_seen": 14,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 125280034,
+    "toTime": 1795898584,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 1,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8700,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 5,
+   "loans_seen": 6,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 127210356,
+    "toTime": 1796114526,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8721,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 7,
+   "loans_seen": 7,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 127930635,
+    "toTime": 1796190108,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8742,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 8,
+   "rebuilt_leaves": 11,
+   "loans_seen": 11,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 124841240,
+    "toTime": 1795848157,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 2,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8750,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 93390183,
+    "toTime": 1792492965,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8751,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 99251167,
+    "toTime": 1793104959,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8753,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 112605907,
+    "toTime": 1794494570,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8755,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 99353277,
+    "toTime": 1793115480,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8792,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 3,
+   "loans_seen": 3,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 121050098,
+    "toTime": 1795398183,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8809,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 115398046,
+    "toTime": 1794793344,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8816,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 116902467,
+    "toTime": 1794951792,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8817,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 114640100,
+    "toTime": 1794710557,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 8844,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 105873294,
+    "toTime": 1793792534,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 9193,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123477015,
+    "toTime": 1795671752,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 9223,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 121415677,
+    "toTime": 1795437763,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19889,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 3,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 126702211,
+    "toTime": 1796060559,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 1,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19910,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 8,
+   "loans_seen": 9,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 125152715,
+    "toTime": 1795884140,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 1,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19931,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 4,
+   "loans_seen": 5,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 122443508,
+    "toTime": 1795545736,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19952,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 6,
+   "loans_seen": 6,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 124657298,
+    "toTime": 1795826599,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19974,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 5,
+   "rebuilt_leaves": 4,
+   "loans_seen": 5,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 127415859,
+    "toTime": 1796136186,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 19995,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 6,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 128269265,
+    "toTime": 1796226202,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 20016,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 4,
+   "rebuilt_leaves": 2,
+   "loans_seen": 3,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 124624766,
+    "toTime": 1795822925,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 20076,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 114737785,
+    "toTime": 1794721266,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 20167,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 110206269,
+    "toTime": 1794242558,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 20436,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 123118277,
+    "toTime": 1795617810,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 20440,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 2,
+   "rebuilt_leaves": 1,
+   "loans_seen": 1,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 117821906,
+    "toTime": 1795048972,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21400,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 2,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 112196342,
+    "toTime": 1794451398,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21879,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 24,
+   "loans_seen": 24,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 22,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21880,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 22,
+   "loans_seen": 22,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 22,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21881,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 20,
+   "loans_seen": 20,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 20,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21882,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 20,
+   "loans_seen": 20,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 20,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21883,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 20,
+   "loans_seen": 20,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 20,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21884,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 20,
+   "loans_seen": 20,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 20,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21885,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 19,
+   "loans_seen": 19,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 19,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21886,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 19,
+   "loans_seen": 19,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 19,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21887,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 18,
+   "loans_seen": 18,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 18,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21888,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 18,
+   "loans_seen": 18,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 18,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21889,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 18,
+   "loans_seen": 18,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 18,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21890,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 18,
+   "loans_seen": 18,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 18,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21891,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21893,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21894,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21895,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21896,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21897,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21898,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21899,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21900,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 21901,
+   "writer": "0x747a90765916d676693daedb01abd7a6130a512c",
+   "statements": 1,
+   "rebuilt_leaves": 4,
+   "loans_seen": 4,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 108216033,
+    "toTime": 1794034306,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 4,
+    "defaults": 0
+   }
+  },
+  {
+   "agent": 22483,
+   "writer": "0x03af41aeb1eea4da0572bbb6ab1b4c5331f17ac7",
+   "statements": 3,
+   "rebuilt_leaves": 2,
+   "loans_seen": 2,
+   "failures": [],
+   "notes": [],
+   "chain_ends": {
+    "toBlock": 122681189,
+    "toTime": 1795570971,
+    "read_at": 128525427
+   },
+   "tail_after_last_window": {
+    "closed": 0,
+    "defaults": 0
+   }
+  }
+ ]
+}

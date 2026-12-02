@@ -1,0 +1,38 @@
+PASS leaf 0 (loan 1, outcome 1) hash recomputes
+PASS leaf 0 outcome fits its dates  (closedAt-dueAt -10000)
+PASS leaf 1 (loan 2, outcome 2) hash recomputes
+PASS leaf 1 outcome fits its dates  (closedAt-dueAt 50000)
+PASS leaf 2 (loan 18446744073709551617, outcome 1) hash recomputes
+PASS leaf 2 outcome fits its dates  (closedAt-dueAt -10000)
+PASS leaf 3 (loan 4, outcome 3) hash recomputes
+PASS leaf 3 outcome fits its dates  (closedAt-dueAt 100000)
+PASS leaf 4 (loan 5, outcome 1) hash recomputes
+PASS leaf 4 outcome fits its dates  (closedAt-dueAt -50000)
+PASS leaves are in (block, log) order
+PASS root recomputes from the leaf hashes  (0xa02307154090a55a)
+PASS empty root is bytes32(0)
+PASS leaf 0 proof verifies to the root
+PASS leaf 0 forged leaf fails the same proof
+PASS leaf 1 proof verifies to the root
+PASS leaf 1 forged leaf fails the same proof
+PASS leaf 2 proof verifies to the root
+PASS leaf 2 forged leaf fails the same proof
+PASS leaf 3 proof verifies to the root
+PASS leaf 3 forged leaf fails the same proof
+PASS leaf 4 proof verifies to the root
+PASS leaf 4 forged leaf fails the same proof
+PASS ids pass 2^53 (agentId), so float parsing would fail  (9007199254740993)
+PASS a loan id passes 2^64
+PASS statement: bytes == canonical JCS of the file
+PASS statement: size  (3258)
+PASS statement: feedbackHash == keccak256(bytes)
+PASS statement: feedbackURI is the prefix + canonical base64 of the bytes
+PASS default: bytes == canonical JCS of the file
+PASS default: size  (1197)
+PASS default: feedbackHash == keccak256(bytes)
+PASS default: feedbackURI is the prefix + canonical base64 of the bytes
+PASS statement: root == vector root and leaves == 5
+PASS statement: value == closed.onTime.amount
+PASS giveFeedback calldata: selector  (3c036a7e)
+PASS giveFeedback calldata: feedbackHash word
+ALL PASS
