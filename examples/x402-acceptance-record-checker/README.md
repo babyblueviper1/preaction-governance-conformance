@@ -1,6 +1,6 @@
 # x402 acceptance record v0: a clean-room checker (invinoveritas)
 
-A fourth implementation of `verify` (AR-35) for the
+An independent implementation of `verify` (AR-35) for the
 [x402 acceptance record, version 0](https://github.com/CNSLabs/x402-acceptance-record), written from the specification
 text only, by invinoveritas (`babyblueviper1`).
 
