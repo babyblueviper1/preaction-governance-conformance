@@ -1,0 +1,12 @@
+{
+ "ledger_entry": 286,
+ "stamped_digest": "0a9dcfee96752fd57d759ebc9484b3c4aeb905b3df794e081e305c1ec37a3a56",
+ "stamped_digest_meaning": "the entry's signed Nostr event id (ledger-286.json: ots_anchor.digest_meaning)",
+ "bitcoin_block_height": 978400,
+ "bitcoin_block_hash": "00000000000000000000b6405cda226668ea04e0cde76ea25b2d56ea4ba6172a",
+ "bitcoin_block_merkle_root": "cc21f92d0aeb8f0c1e4bf2276332f2a5879c11ff96086f5221c14c34330b2048",
+ "bitcoin_block_time": 1796173473,
+ "block_facts_read_from": ["https://mempool.space/api/block/00000000000000000000b6405cda226668ea04e0cde76ea25b2d56ea4ba6172a", "https://blockstream.info/api/block/00000000000000000000b6405cda226668ea04e0cde76ea25b2d56ea4ba6172a"],
+ "stamped_at": "2026-12-02T00:36:26Z",
+ "confirmed_at": "2026-12-02T01:39:15Z"
+}
