@@ -7,7 +7,7 @@ JobSubmitted deliverable == sha256(deliverable_text) == the verdict's signed art
 NIP-01 hash and its BIP-340 signature verifies under the event pubkey (our published verdict key); (5) the evaluator is a
 different address from client and provider (separation only: all three accounts are ours, see README).
 12-03 (jobs 7+): (6) decision_ref recomputes from the signed preimage (sha256 of the JCS object over decision_ref_preimage_fields);
-(7) the verdict's action_binding names this job: tool erc8183.evaluate, agent_id = the address that sent complete/reject, and
+(7) the verdict's action_binding names this job: tool erc8183.evaluate, agent_id = the evaluator named in the terminal event, and
 args {chain_id, contract, job_id, description_sha256, deliverable} each read back from the chain (eth_chainId, the emitting
 contract, the jobId topic, sha256 of the description in the createJob calldata, the JobSubmitted deliverable), hashed to the
 signed action_binding_args_hash. A run without action_binding (jobs 3-4) reports that instead of passing it.
@@ -72,6 +72,13 @@ for j in run["jobs"]:
     else:
         check("JobSubmitted deliverable == sha256(deliverable_text) (submitted before a resume; compare run.json deliverable)", j["deliverable"][2:] == dh)
     ev = j["verdict_event"]; content = json.loads(ev["content"])
+    # 12-03 (Zealynx, eth-mag t/30447/31): the verdict field is in the decision_ref preimage, so the signed verdict must match the
+    # terminal event the chain actually emitted -- approve only with JobCompleted, reject only with JobRejected -- or a reject verdict
+    # sent as the reason of complete() would pass every other check.
+    emitted = [k for k in ("JobCompleted(uint256,address,bytes32)", "JobRejected(uint256,address,bytes32)") if k in by]
+    want = {"approve": ["JobCompleted(uint256,address,bytes32)"], "reject": ["JobRejected(uint256,address,bytes32)"]}.get(content.get("verdict"))
+    check("signed verdict matches the emitted event (approve <-> JobCompleted, reject <-> JobRejected)", want is not None and emitted == want,
+          "verdict %s, emitted %s" % (content.get("verdict"), [e.split("(")[0] for e in emitted]))
     check("verdict signs artifact_hash == sha256(deliverable_text)", content.get("artifact_hash") == dh)
     check("verdict decision_ref == run decision_ref", content.get("decision_ref") == j["decision_ref"])
     ser = json.dumps([0, ev["pubkey"], ev["created_at"], ev["kind"], ev["tags"], ev["content"]], separators=(",", ":"), ensure_ascii=False)
@@ -93,7 +100,11 @@ for j in run["jobs"]:
     check("createJob went to the same contract", cj["to"].lower() == onchain["contract"])
     check("action_binding tool hash == sha256('erc8183.evaluate')",
           content["action_binding_tool_hash"] == "sha256:" + hashlib.sha256(b"erc8183.evaluate").hexdigest())
-    check("action_binding agent_id == the address that sent complete/reject", content["action_binding_agent_id"] == tx["from"].lower())
+    # 12-03 (Zealynx): compare agent_id with the evaluator the terminal event names, not the tx sender, so a contract evaluator
+    # (one that checks the verdict itself before calling complete) verifies the same way; tx.from is printed for an EOA evaluator.
+    ev_eval = "0x" + lg["topics"][2][-40:] if lg and len(lg["topics"]) > 2 else None
+    check("action_binding agent_id == the evaluator named in the terminal event", content["action_binding_agent_id"] == ev_eval,
+          "event evaluator %s, tx.from %s" % (ev_eval, tx["from"].lower()))
     check("action_binding args (chain, contract, jobId, description hash, deliverable) read from chain hash to the signed value",
           content["action_binding_args_hash"] == "sha256:" + hashlib.sha256(jcs(onchain)).hexdigest(), json.dumps(onchain))
 print("ALL PASS" if ok else "SOME CHECKS FAILED"); sys.exit(0 if ok else 1)
