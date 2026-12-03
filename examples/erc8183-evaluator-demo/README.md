@@ -41,6 +41,11 @@ said in the same transaction, that the provider's `JobSubmitted` deliverable equ
 the hash the verdict signed (`artifact_hash`), and that the verdict event's id and BIP-340 signature verify under our
 published verdict key, that `decision_ref` recomputes from its signed preimage, and (jobs 5-8) that the verdict's
 `action_binding` args equal the chain id, contract, jobId, description hash and deliverable read from the chain.
+Since 2026-12-03 it also checks that the signed verdict matches the event the chain emitted (approve only with `JobCompleted`,
+reject only with `JobRejected`), and compares `agent_id` with the evaluator the terminal event names rather than the
+transaction sender, so a contract evaluator verifies the same way (both raised by Zealynx on ethereum-magicians, ERC-8505 thread).
+Giving job 7's completion job 8's reject verdict fails that check (`verdict reject, emitted ['JobCompleted']`). The exact
+case raised, a reject verdict as the reason of `complete()` on its own job, was not reproduced on chain.
 Changing one character of a deliverable fails the checker.
 
 ## What it does not show
