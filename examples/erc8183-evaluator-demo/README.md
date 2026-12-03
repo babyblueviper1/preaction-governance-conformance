@@ -31,7 +31,9 @@ bytes (`run.json` carries the bytes).
 ## Check it without us
 
 ```
-python3 check.py [run.json]   # a public Base Sepolia RPC; standard library + bip340.py
+python3 check.py [run.json]   # public Base Sepolia RPCs; standard library + bip340.py
+python3 check.py --rpc <url>  # put your own RPC first (some sepolia.base.org nodes have pruned these blocks;
+                              # the checker falls back to publicnode and tenderly on a missing result)
 ```
 
 For each job it checks that the evaluator's log carries `reason == decision_ref`, that the money moved the way the verdict

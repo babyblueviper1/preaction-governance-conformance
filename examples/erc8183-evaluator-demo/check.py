@@ -11,12 +11,14 @@ different address from client and provider (separation only: all three accounts 
 args {chain_id, contract, job_id, description_sha256, deliverable} each read back from the chain (eth_chainId, the emitting
 contract, the jobId topic, sha256 of the description in the createJob calldata, the JobSubmitted deliverable), hashed to the
 signed action_binding_args_hash. A run without action_binding (jobs 3-4) reports that instead of passing it.
-usage: python3 check.py [run.json] [--rpc URL]"""
+usage: python3 check.py [run.json] [--rpc URL]  (falls back across public Base Sepolia RPCs)"""
 import hashlib, json, os, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bip340
 
-RPC = sys.argv[sys.argv.index("--rpc") + 1] if "--rpc" in sys.argv else "https://sepolia.base.org"
+# 12-03: some sepolia.base.org nodes have pruned these blocks (reported by a reader); try public RPCs in order, --rpc goes first.
+RPCS = ([sys.argv[sys.argv.index("--rpc") + 1]] if "--rpc" in sys.argv else []) + [
+    "https://sepolia.base.org", "https://base-sepolia-rpc.publicnode.com", "https://base-sepolia.gateway.tenderly.co"]
 args_ = [a for a in sys.argv[1:] if a.endswith(".json")]
 run = json.load(open(args_[0] if args_ else os.path.join(HERE, "run.json")))
 def jcs(o):   # RFC 8785 for the value types these preimages hold (strings, integers, null, lists, objects)
@@ -28,8 +30,16 @@ ok = True
 def check(name, cond, detail=""):
     global ok; ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("" if cond or not detail else "  " + detail))
 def rpc(m, p):
-    q = json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode()
-    return json.loads(urllib.request.urlopen(urllib.request.Request(RPC, data=q, headers={"Content-Type": "application/json", "User-Agent": "c/1"}), timeout=30).read())["result"]
+    q = json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(); err = None
+    for url in RPCS:   # a missing (pruned) result or an error moves on to the next RPC
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(url, data=q, headers={"Content-Type": "application/json", "User-Agent": "c/1"}), timeout=30).read())
+            if r.get("result") is not None:
+                return r["result"]
+            err = r.get("error") or "null result"
+        except Exception as e:  # noqa: BLE001
+            err = e
+    raise SystemExit(f"no RPC returned {m} {p}: {err}")
 # keccak topic hashes of the ERC-8183 events are in topics.json (stdlib has no keccak; recompute with any keccak tool)
 TOPICS = {
  "JobSubmitted(uint256,address,bytes32)": None, "JobCompleted(uint256,address,bytes32)": None, "JobRejected(uint256,address,bytes32)": None,
