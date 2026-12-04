@@ -49,10 +49,14 @@ class RPC:
                 try:
                     self.n += 1
                     r = requests.post(self.url, json=body, timeout=120).json()
+                    # 12-04: a rate-limited node answers a batch with ONE error object (a dict), not a list;
+                    # treat that, or any per-item error, as a failed attempt and retry with backoff
+                    if not isinstance(r, list) or any("error" in x or "result" not in x for x in r):
+                        raise RuntimeError(f"batch error: {str(r)[:200]}")
                     out += [x["result"] for x in sorted(r, key=lambda x: x["id"])]; break
                 except Exception:
                     if a == 4: raise
-                    time.sleep(1 + a)
+                    time.sleep(2 * (a + 1) ** 2)
         return out
     def logs(self, flt, frm, to, step=9_999_999):
         out, b = [], frm

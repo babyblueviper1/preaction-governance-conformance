@@ -46,3 +46,7 @@ python3 rebuild.py --rpc https://rpc.mainnet.chain.robinhood.com --registry 0x80
 The public RPC keeps no historical state, so the reader scans each source from block 0 rather than from a deployment block
 it cannot read; a contract's logs cannot predate it. `--from-block` bounds only the registry scan for entries (ERC-8004's
 Reputation Registry on this chain has no credit entry before it).
+
+## Rerun 2026-12-04 (ethereum/ERCs#2294, Readers sentence)
+
+Same sample, same command, read at block 129,414,719: 67 of 67 chains rebuild clean, 228 statements, 3,735 leaves, no failures, no unreported default after the last windows (`report-67-20261204.json`). Each source is scanned from block 0, which is what #2294's Readers sentence now says a full rebuild without a manifest does. Writer 0x03af…7ac7 (Priors) added 6 statements since 2026-12-02, latest window ending 2026-12-03, with 14 loans closed after it. Writer 0x747a…512c's chains still end 7–12 Nov, with the same 274 loans closed since in no statement yet: about 22 days, inside the 30-day SHOULD. `rebuild.py` now retries a JSON-RPC batch the node answers with a single error object (rate limiting) instead of crashing.
