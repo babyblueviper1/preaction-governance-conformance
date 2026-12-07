@@ -23,6 +23,8 @@ jobs:
         run: python3 run_conformance.py
       - name: Independent JS checker (own crypto, own five-invariant logic, imports nothing from the Python side -- closes crewAI#4877's checker-independence critique)
         run: node tools/independent_checker_js/run_conformance.js
+      - name: acceptance-record-cold corpus (54 vectors incl. 4 from actaseal #16: hex case, fraction digits, signer-is-issuer by delegation, non-ASCII JCS)
+        run: python3 examples/acceptance-record-cold/run_vectors.py
       - name: AG2 Beta external-attestation contract triple
         run: python3 examples/ag2-beta/check_triple.py
       - name: Per-entry ledger recompute (re-derives to sound + tamper negative)
