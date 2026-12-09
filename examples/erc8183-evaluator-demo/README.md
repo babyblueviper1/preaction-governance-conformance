@@ -64,3 +64,11 @@ Changing one character of a deliverable fails the checker.
 
 Runner: `scripts/erc8183_evaluator_demo.py` (invinoveritas repo). Job 3 was resumed after its `submit` (the first run
 stopped at the review call); its earlier transactions are listed in `run-2026-12-02.json`.
+
+## License of the job records
+
+The job records in this directory (`run.json`, `run-2026-12-02.json`, `run-2026-12-03-first.json`, `topics.json`: transaction
+hashes, logs, signed verdicts and the values recomputed from them) are dedicated to the public domain under
+[CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/), so they can be used as test vectors in specifications. Jobs 7 and 8
+are ERC-8505's `base sepolia job 7` and `job 8` vectors (ethereum/ERCs#2185). The code (`check.py`, `bip340.py`) stays under the
+repository's MIT license.
