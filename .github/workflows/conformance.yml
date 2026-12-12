@@ -77,3 +77,5 @@ jobs:
           for c in nenrin-interop-v0 nenrin-interop-v0.1 nenrin-interop-v0.2-edge; do nenrin-tsunagi run "$c" -- "python3 examples/nenrin-cleanroom-verifier/nenrin_cleanroom.py {in} {out}" | tail -1; done
       - name: Resolution payment pair (ethereum-magicians t/29846; 2 real Base payments + synthetic + negatives, 10 cases, 5 mutants)
         run: python3 examples/resolution-payment-pair-v0/check.py --mutants
+      - name: arl-evidence/2 v0.2.0 offline checker (x402-foundation/x402#4593, 3ce324e -- 18/18 vectors + 6/6 mutants killed, zero-dep stdlib)
+        run: python3 -I examples/arl-evidence-v020/check_arl_evidence.py --mutants
