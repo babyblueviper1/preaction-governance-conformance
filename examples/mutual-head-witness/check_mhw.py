@@ -17,13 +17,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bip340  # noqa: E402
 
-A_PUBKEY = "6786e18a864893a900bd9858e650f67ccc3513f248fed374b591e2ff6922fbb7"   # invinoveritas ledger/governance key
-A_CHAIN_ID = "invinoveritas-verdict-ledger:api.babyblueviper.com/ledger"
-A_HEAD_SCHEMA = "invinoveritas.ledger_chain_head.v1"
-A_WITNESS_SCHEMA = "invinoveritas.witnessed_claim.v1"
-B_HEAD_SCHEMA = "jidec-head-v1"
-# Collisions the A log declares itself (GET /ledger chain_spec.entry_number_collisions, checkpoint entry 448).
-A_DECLARED_COLLISIONS = {366}
+# Everything peer-specific (keys, chain ids, schemas, file names) is in peers.json; SPEC.md speaks of log A and log B.
+PEERS = json.load(open(os.path.join(HERE, "peers.json")))
+A_PUBKEY = PEERS["A"]["pubkey"]
+A_CHAIN_ID = PEERS["A"]["chain_id"]
+A_HEAD_SCHEMA = PEERS["A"]["head_schema"]
+A_WITNESS_SCHEMA = PEERS["A"]["witness_schema"]
+B_HEAD_SCHEMA = PEERS["B"]["head_schema"]
 
 
 def sha(b):
@@ -54,14 +54,44 @@ def event_ok(ev, pubkey):
     return bad
 
 
-def load(d=None):
-    d = d or os.path.join(HERE, "data")
-    jl = lambda f: [json.loads(l) for l in open(os.path.join(d, f)) if l.strip()]
+def load():
+    jl = lambda f: [json.loads(l) for l in open(os.path.join(HERE, f)) if l.strip()]
     return {
-        "b_entries": {r["n"]: r["served_bytes"] for r in jl("jidec_entries_400_505.jsonl")},
-        "a_holds": jl("invinoveritas_holds_of_jidec.jsonl"),
-        "a_chain": jl("invinoveritas_chain_281_561.jsonl"),
+        "b_entries": {r["n"]: r["served_bytes"] for r in jl(PEERS["B"]["entries_file"])},
+        "a_holds": jl(PEERS["A"]["holds_file"]),
+        "a_chain": jl(PEERS["A"]["chain_file"]),
+        "a_declarations": [json.load(open(os.path.join(HERE, f))) for f in PEERS["A"]["declaration_files"]],
     }
+
+
+def declared_collisions(data, a_chain_rows, fails):
+    """Entry numbers log A declares as collisions, read ONLY from its signed declaration events (no constant in code).
+    Each event must verify under A's key, its record must hash to record_sha256 and to the event's sha256 tag, and that
+    hash must be A's chained content_hash for the entry the event names: the declaration is itself inside A's chain."""
+    out = set()
+    by_entry = {}
+    for r in a_chain_rows:
+        by_entry.setdefault(r["entry"], set()).add(r["content_hash"])
+    for ev in data.get("a_declarations", []):
+        bad = [f"A_DECLARATION_{x}" for x in event_ok(ev, A_PUBKEY)]
+        tags = {t[0]: t[1] for t in ev.get("tags", []) if len(t) > 1}
+        try:
+            c = json.loads(ev["content"]); rec = c["record"]
+            h = sha(json.dumps(rec, sort_keys=True, separators=(",", ":")))
+        except Exception:
+            bad.append("A_DECLARATION_CONTENT"); fails += bad; continue
+        if h != c.get("record_sha256") or h != tags.get("sha256"):
+            bad.append("A_DECLARATION_CONTENT")
+        try:
+            n = int(tags.get("entry"))
+        except Exception:
+            n = None
+        if n is None or h not in by_entry.get(n, set()):
+            bad.append("A_DECLARATION_NOT_IN_CHAIN")
+        fails += [f"{x}@{ev.get('id', '')[:12]}" for x in bad]
+        if not bad:
+            out |= {int(x["entry"]) for x in rec.get("collisions", [])}
+    return out
 
 
 def b_chain(b_entries, anchor_n, anchor_head):
@@ -104,8 +134,9 @@ def check(data):
             fails.append(f"A_CHAIN_RECOMPUTE@{r['entry']}")
         if r["entry"] - 1 in a_heads and r["prev_head_hash"] not in a_heads[r["entry"] - 1]:
             fails.append(f"A_CHAIN_LINK@{r['entry']}")
+    declared = declared_collisions(data, a_rows, fails)
     for n, hs in a_heads.items():
-        if len(hs) > 1 and n not in A_DECLARED_COLLISIONS:
+        if len(hs) > 1 and n not in declared:
             fails.append(f"A_UNDECLARED_COLLISION@{n}")
 
     # ---- direction B->A: A holds B's served head as a signed event ----------------------------------------
@@ -172,7 +203,7 @@ def check(data):
                 g.append("L4_NOT_IN_A_CHAIN")
             if e.get("created_at") is not None and ts(e["created_at"]) < ts(ev["created_at"]):
                 g.append("L5_ORDER")
-            note = " (declared collision)" if c.get("entry") in A_DECLARED_COLLISIONS else ""
+            note = " (declared collision)" if c.get("entry") in declared else ""
             rows.append(("A->B", f"B entry {n} holds A {c.get('entry')}{note}", ev["id"][:12], str(rec.get("date")), (f + g) or "ok"))
             fails += [f"{x}@L{n}.{i}" for x in f + g]
         held_days.append(day(e["created_at"]) if e.get("created_at") is not None else None)
@@ -226,6 +257,9 @@ def mutate(data, m):
             d["b_entries"].pop(n, None)
     elif op == "a_drop_holds":            # A skipped a day: its hold events for those B entry numbers are absent
         d["a_holds"] = [ev for ev in d["a_holds"] if json.loads(json.loads(ev["content"])["body"]).get("n") not in m["ns"]]
+    elif op == "a_decl_resign":           # the declaration event re-signed by another key: it no longer counts
+        ev = d["a_declarations"][m["i"]]; sk = hashlib.sha256(m["seed"].encode()).digest()
+        ev["pubkey"] = bip340.pubkey(sk).hex(); ev["id"] = nip01_id(ev); ev["sig"] = bip340.sign(sk, bytes.fromhex(ev["id"])).hex()
     elif op == "a_chain_dup":             # a second row for an entry number the A log has not declared
         r = dict(next(x for x in d["a_chain"] if x["entry"] == m["entry"])); r["content_hash"] = "00" * 32
         r["head_hash"] = sha(r["content_hash"] + "|" + r["prev_head_hash"]); d["a_chain"].append(r)

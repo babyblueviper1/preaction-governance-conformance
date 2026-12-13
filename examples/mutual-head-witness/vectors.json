@@ -131,6 +131,21 @@
    "expect_fail": [
     "A_UNDECLARED_COLLISION"
    ]
+  },
+  {
+   "id": "F9",
+   "what": "declaration not by A: the checkpoint-448 declaration event re-signed by a test key, so it no longer counts and A's entry-366 collision becomes undeclared",
+   "mutations": [
+    {
+     "op": "a_decl_resign",
+     "i": 0,
+     "seed": "mhw0-test-key-not-invinoveritas"
+    }
+   ],
+   "expect_fail": [
+    "A_DECLARATION_KEY",
+    "A_UNDECLARED_COLLISION"
+   ]
   }
  ]
 }
