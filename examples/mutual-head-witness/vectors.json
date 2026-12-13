@@ -1,0 +1,136 @@
+{
+ "schema": "mhw0-vectors-v0",
+ "what": "MHW-0 conformance vectors. P1 is the real public data in data/ (invinoveritas <-> HORIZON SHIELD JIDEC, holds 2026-12-01..12-13). Every F case applies the listed mutation to a copy of it in memory and must fail with exactly the listed check ids. Mutations that need a signature use a TEST key derived from a public string: no case is signed with a real key.",
+ "cases": [
+  {
+   "id": "P1",
+   "what": "real data: 13 holds of B by A (signed events) + 17 holds of A inside 15 B entries, both 366 heads of A's declared collision included",
+   "mutations": [],
+   "expect_fail": []
+  },
+  {
+   "id": "F1",
+   "what": "tampered head: B entry 423 holds A's head-281 event with head_hash changed (B recomputes its claim hash)",
+   "mutations": [
+    {
+     "op": "b_entry_field",
+     "n": 423,
+     "field": "event_head_hash",
+     "value": "1659a3bdc027ac296c86d3aeed638371fe9c5de5639a49552aa1f626a7e7ad8d"
+    }
+   ],
+   "expect_fail": [
+    "B3_POSITION",
+    "L3_ID",
+    "L4_NOT_IN_A_CHAIN",
+    "L4_RECOMPUTE"
+   ]
+  },
+  {
+   "id": "F2",
+   "what": "hold not matching the head it claims: B entry 424 says it holds A entry 292, the signed event is A's head for 291",
+   "mutations": [
+    {
+     "op": "b_entry_field",
+     "n": 424,
+     "field": "head_entry",
+     "value": 292
+    }
+   ],
+   "expect_fail": [
+    "B3_POSITION",
+    "L4_CLAIMED_ENTRY"
+   ]
+  },
+  {
+   "id": "F3",
+   "what": "witness before its head: B entry 430 back-dated to before the A head event it holds (the back-dated day also leaves a gap in B's daily holds)",
+   "mutations": [
+    {
+     "op": "b_entry_created_at",
+     "n": 430,
+     "value": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "expect_fail": [
+    "B3_POSITION",
+    "C1_MISSED_DAY",
+    "L5_ORDER"
+   ]
+  },
+  {
+   "id": "F4",
+   "what": "missed day: A's hold of B for 2026-12-04 (B n=437) is absent",
+   "mutations": [
+    {
+     "op": "a_drop_holds",
+     "ns": [
+      437
+     ]
+    }
+   ],
+   "expect_fail": [
+    "C1_MISSED_DAY"
+   ]
+  },
+  {
+   "id": "F5",
+   "what": "tampered body: one character of the B head bytes A held on 2026-12-03 changed, event left as signed",
+   "mutations": [
+    {
+     "op": "a_hold_body_byte",
+     "i": 2,
+     "from": "jidec-chain-v1",
+     "to": "jidec-chain-v2"
+    }
+   ],
+   "expect_fail": [
+    "B1_ID",
+    "B2_BODY_HASH"
+   ]
+  },
+  {
+   "id": "F6",
+   "what": "wrong key: A's 2026-12-04 hold re-signed by a key that is not A's published key",
+   "mutations": [
+    {
+     "op": "a_hold_resign",
+     "i": 3,
+     "seed": "mhw0-test-key-not-invinoveritas"
+    }
+   ],
+   "expect_fail": [
+    "B1_KEY"
+   ]
+  },
+  {
+   "id": "F7",
+   "what": "hold naming one B entry with another entry's head (internally consistent body, re-signed by a test key)",
+   "mutations": [
+    {
+     "op": "a_hold_claims_other_n",
+     "i": 4,
+     "donor": 5,
+     "seed": "mhw0-test-key-not-invinoveritas"
+    }
+   ],
+   "expect_fail": [
+    "B1_KEY",
+    "B3_POSITION"
+   ]
+  },
+  {
+   "id": "F8",
+   "what": "undeclared collision: a second A row for entry 400 that A's log does not declare (it links to the real entry 399 head, so only the collision rule catches it)",
+   "mutations": [
+    {
+     "op": "a_chain_dup",
+     "entry": 400
+    }
+   ],
+   "expect_fail": [
+    "A_UNDECLARED_COLLISION"
+   ]
+  }
+ ]
+}
