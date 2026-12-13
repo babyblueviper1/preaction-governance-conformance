@@ -10,6 +10,8 @@ Python 3 standard library only (`bip340.py` is a stdlib BIP-340 verifier/signer)
 
 Draft 0.1 (2026-12-13) folds in Toshikatsu Oga's read of draft 0: he ran the checker in a sandbox with no network (30 holds, all vectors as expected) and wrote a second reader from SPEC.md alone. Changes: the declared-collision set is read from A's signed checkpoint event in `data/` instead of a constant (new vector F9); L2/M1 are range checks only, chain agreement is B3 alone; C1's window is stated; the SPEC lists every fine id; the held-as-event wording no longer claims A signs B's exact served bytes; peer names moved out of the SPEC body; `retake_data.py`; a list of what a pass cannot say; and the date note on the 366 declaration.
 
+Follow-up (2026-12-13): HORIZON SHIELD's second reader, brought up to 0.1 from SPEC.md and `peers.json` (written after its author had read `check_mhw.py`; no code taken from it, his words), reports the same ids as `check_mhw.py` on all ten vectors and passes the 30 holds. His one open point, the canonical form behind the declaration's `record_sha256`, is now named in SPEC check D and `peers.json` (sorted keys, no whitespace, ASCII).
+
 Peers of this window: log A = the invinoveritas verdict ledger, log B = the HORIZON SHIELD JIDEC ledger.
 
 ## Data (taken 2026-12-13, 09:13-09:15 UTC)
