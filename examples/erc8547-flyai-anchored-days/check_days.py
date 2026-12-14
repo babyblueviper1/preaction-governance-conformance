@@ -9,7 +9,8 @@ Also (2026-12-14, ABI + mapping rule from Alex): the anchor tx's DayAnchored(uin
 address[] validators) event carries this day, root and agents, and its wallet list equals the wallets of the validator keys recovered
 from the signatures SUBMITTED IN THE ANCHOR TX (calldata) AS OF THE ANCHOR -- key -> wallet replayed from ValidatorSet(wallet indexed, key indexed) events strictly before the anchor
 tx (walletOf is mutable: a wallet that later moved to a new key maps to zero today), deduplicated by wallet. Signatures that
-are in the day file but not in the anchor tx calldata are reported as "file-only" (the contract never saw them), not failed.
+are in the day file but not in the anchor tx calldata are reported as "file-only" (the contract never saw them), not failed. When an
+entry carries fly.ai's inAnchorTx flag (added 2026-12-14 after we raised the file-only case), it must equal that calldata fact.
 NOT evaluated: entries roots vs trade lines, completeness reports, /looks proofs, whether each key was isValidator at the anchor
 beyond having a wallet mapped (the replay mirrors walletOf, not a separate validator flag).
 usage: python3 -I flyai_8547_check.py <dir with days/*.json> [RPC]"""
@@ -96,7 +97,7 @@ def main():
         hit = rc and rc["status"] == "0x1" and any(lg["address"].lower() == V2 and day["root"][2:].lower() in (lg["data"] + "".join(lg["topics"])).lower() for lg in rc["logs"])
         if not hit: fails.append("anchor tx receipt has no FlyLogRootsV2 log with this root")
         vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0; reckeys = []
-        txin = (rpc(url, "eth_getTransactionByHash", [day["anchorTx"]]) or {}).get("input", "").lower(); fileonly = []
+        txin = (rpc(url, "eth_getTransactionByHash", [day["anchorTx"]]) or {}).get("input", "").lower(); fileonly = []; nflag = 0
         for v in vsigs:
             msg = encode_typed_data(domain_data=EIP712_DOMAIN, message_types=EIP712_TYPES,
                                      message_data={"day": n, "root": v["root"], "agents": day["agents"]})
@@ -104,8 +105,12 @@ def main():
                 rec = Account.recover_message(msg, signature=v["signature"])
             except Exception as e:
                 fails.append(f"validator sig {v.get('key')} unrecoverable ({e})"); continue
-            if v["signature"].lower().replace("0x", "")[:130] in txin: reckeys.append(rec.lower())
+            insub = v["signature"].lower().replace("0x", "")[:130] in txin
+            if insub: reckeys.append(rec.lower())
             else: fileonly.append(rec.lower())   # in the day file, not submitted in the anchor tx: the contract never saw it
+            if "inAnchorTx" in v:                # fly.ai field since 2026-12-14 (msg 7943): must equal the calldata fact
+                nflag += 1
+                if bool(v["inAnchorTx"]) != insub: fails.append(f"validator sig {v.get('key')} inAnchorTx={v['inAnchorTx']} but calldata says {insub}")
             if rec.lower() == v["key"].lower(): valok += 1
             else: fails.append(f"validator sig {v.get('key')} recovers to {rec}, not its own key")
         ev = [lg for lg in (rc["logs"] if rc else []) if lg["address"].lower() == V2 and lg["topics"][0].lower() == DAY_ANCHORED
@@ -127,7 +132,7 @@ def main():
             unmapped = [kk for kk in reckeys if kk not in kw]
             if sorted(exp) != sorted(x.lower() for x in ewallets):
                 fails.append(f"DayAnchored wallets {sorted(ewallets)} != recovered keys' wallets as of anchor {sorted(exp)} (unmapped keys {unmapped})")
-            evtag = (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}"
+            evtag = (f"inAnchorTx {nflag}/{nval} checked " if nflag else "") + (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}"
         print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} {evtag} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
         allok &= not fails
     print("ALL PASS" if allok else "FAILURES ABOVE"); sys.exit(0 if allok else 1)

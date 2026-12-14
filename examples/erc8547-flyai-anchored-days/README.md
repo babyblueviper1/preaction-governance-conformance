@@ -24,6 +24,8 @@ Per day it checks:
   to its wallet **as of the anchor**: replayed from `ValidatorSet(address indexed wallet, address indexed key)` events before
   the anchor tx (`walletOf` is mutable; a wallet that later moved to a new key maps to zero today), deduplicated by wallet.
   `eth_getLogs` is read in 9M-block spans (public RPC caps a request at 10M blocks).
+- (added 2026-12-14, second package) where a `validatorSignatures` entry carries fly.ai's `inAnchorTx` flag, the flag equals
+  whether that signature is actually in the anchor transaction's calldata.
 
 Not checked here: each log's entries root against its trade lines, the /looks proofs, the completeness reports (fly.ai's
 own check of its own logs, which the root does not cover), and any validator condition beyond having a wallet mapped
@@ -62,3 +64,15 @@ out); that the on-chain `DayAnchored` event counted the same validator set (not 
 
 New dependency for the validator check: `eth_account` (EIP-712 structured-data encode + ECDSA recover), alongside the
 existing `pycryptodome` and `dilithium_py`.
+
+## Re-run on the second package (2026-12-14)
+
+fly.ai added `inAnchorTx` to every validator signature after we reported the two file-only signatures
+(`erc8547-anchored-days.zip`, sha256 `0301a80045143487a18719f0c3660bcfb746c465dda19886e14768444db262c4`).
+
+- ALL PASS, 8/8 days; all 24 `inAnchorTx` flags equal the calldata (12-04 `0x7751…` and 12-08 `0x73c8…` false, the rest true).
+- Against the first package: every root and leaf is identical, every validator signature is identical apart from the new field, and
+  nothing else in the day files changed.
+- fly.ai's account of the 12-04 signature checks out on chain: wallet `0xb7d4…` set key `0x7751…` at block 131,427,617 and replaced it at
+  131,443,902, before that day's anchor (133,214,783), so it is an old-key signature the contract would not count.
+- Mutation: setting the 12-08 `0x73c8…` flag to true fails, naming that key ("inAnchorTx=True but calldata says False").
