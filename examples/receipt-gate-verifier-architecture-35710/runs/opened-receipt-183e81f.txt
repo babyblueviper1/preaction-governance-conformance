@@ -1,0 +1,23 @@
+PASS gate fingerprint = sha256(public key)
+PASS receipt signature (Ed25519 over JCS(record))
+PASS batch head signature
+PASS headDigest = sha256(JCS(head))
+PASS RFC 9162 inclusion of the receipt in the batch root  (leaf 5 of 9)
+PASS commitment = sha256(JCS(opening.content))
+PASS domain = profile.domain
+PASS schemaVersion = profile.issueVersion = record.profileVersion
+PASS record.profile = profile.profile
+PASS blinding = 32 bytes, 64 lowercase hex
+PASS values cover every profile field
+PASS values hold only profile fields
+PASS inputDigest = sha256(toolInputJcs)
+PASS toolInputJcs is canonical JCS
+PASS toolNameDigest = sha256(toolName)  (Read)
+PASS values.sessionDigest = record.sessionDigest
+PASS values.toolClass = record.toolClass
+PASS values.event = record.event
+PASS values.decision = record.decision
+caught   tool input changed by one character
+caught   blinding changed
+caught   tool name swapped
+caught   decision flipped in the opening

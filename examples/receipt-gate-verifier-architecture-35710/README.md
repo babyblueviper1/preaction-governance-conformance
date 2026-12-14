@@ -124,3 +124,17 @@ naming gap — document the meaning next to the field, and use `cutoffRecordDige
 
 Independent of [Vértice Criativo](https://github.com/verticecriativo)'s own code; written from their notes and a bundle they sent,
 checked against our own Bitcoin node.
+
+## Third round: opening check (14 Dec 2026)
+
+Input (pinned by hash, not republished): `receipt-gate-opened-receipt-for-fede-183e81f.zip`
+SHA-256 `70567f933c3dbe1c7142b2e6e4ce857edbfc221e8f97632135b8ea55a38d2ce8`, a synthetic tool call on a throwaway gate
+at commit 183e81f, shared opened by its owner, with the profile `claude-code.tool-use` 0.2.0.
+
+`check_opening.py <proof.json> <profile.json> --mutants`, from the rule in the pack README:
+19 PASS, 0 FAIL (signatures, RFC 9162 inclusion, commitment = sha256(JCS(opening.content)), values = exactly the
+profile's fields, inputDigest and toolNameDigest recomputed from the opening, opening values = signed record fields).
+4 of 4 tampered copies fail. Output: `runs/opened-receipt-183e81f.txt`.
+
+This closes round 2's UNDERSPECIFIED: the commitment can be opened and checked when the owner shares the opening. A public
+proof still carries no opening, by design (the blinding stays with the owner). Not checked here: the OTS anchor of head 20.
