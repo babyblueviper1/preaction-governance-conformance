@@ -121,7 +121,15 @@ def main():
 
     print("== record chain and head digest (claims 2-3)")
     hr = head["record"]
-    check("previousHeadDigest(#35777) == headDigest(receipt #35710)", hr["head"]["previousHeadDigest"] == rec["record"].get("headDigest"))
+    if rec["record"].get("headDigest"):   # the receipt is itself a batch head (bundle #35710): the next head chains to it
+        check(f"previousHeadDigest(#{hr['sequence']}) == headDigest(receipt #{rec['record']['sequence']})",
+              hr["head"]["previousHeadDigest"] == rec["record"]["headDigest"])
+    else:
+        out("SKIP", "head-to-head link", f"receipt #{rec['record']['sequence']} is a {rec['record'].get('kind')} record, not a batch head")
+    if "commitment" in rec["record"]:      # sealed content: only the commitment is public
+        check("sealed content: commitment is a field of the signed, included record", str(rec["record"]["commitment"]).startswith("sha256:"),
+              "covered by the signature and inclusion checks below")
+        out("UNDERSPECIFIED", "sealed content: commitment opens to a content", "no preimage rule in the notes and no plaintext in the bundle")
     # headDigest's preimage is not stated in the notes: try the obvious readings and report which, if any, matches.
     cands = {
         "sha256(JCS(head))": sha(jcs(hr["head"])),

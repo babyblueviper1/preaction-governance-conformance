@@ -1,0 +1,34 @@
+== pin and keyring (claim 2; pin from a second channel)
+PASS            fingerprint = sha256(raw 32-byte public key)  (sha256:9115f43529f27067b89642c4e47c1acf101251437763b6f4ad8923e32b156aac)
+PASS            bundle fingerprint == pin given out of band
+PASS            keyring current key == bundle gate key
+   retired rg-hook-gate-2026-11-21 fp sha256:76973bc0c74a34c57d02cc70abb095d63ba0d9ae70b96499359f5d799c4a6fab cutoff #33377 bitcoinOnly #33207 rotation #35709
+== signatures (claim 2)
+PASS            receipt #38585: Ed25519 over JCS(record), key rg-hook-gate-2026-12-13
+PASS            batch head #38641: Ed25519 over JCS(record), key rg-hook-gate-2026-12-13
+PASS            opentimestamps anchorReceipt #38642: Ed25519 over JCS(record), key rg-hook-gate-2026-12-13
+PASS            opentimestamps confirmedReceipt #39280: Ed25519 over JCS(record), key rg-hook-gate-2026-12-13
+PASS            evm anchorReceipt #38650: Ed25519 over JCS(record), key rg-hook-gate-2026-12-13
+== record chain and head digest (claims 2-3)
+SKIP            head-to-head link  (receipt #38585 is a tool-use record, not a batch head)
+PASS            sealed content: commitment is a field of the signed, included record  (covered by the signature and inclusion checks below)
+UNDERSPECIFIED  sealed content: commitment opens to a content  (no preimage rule in the notes and no plaintext in the bundle)
+PASS            headDigest recomputes  (sha256(JCS(head)))
+PASS            anchor record #35778 previousRecordDigest == sha256(JCS(head #35777))
+== inclusion (claim 3)
+PASS            index = sequence - firstSeq matches merkle.leafIndex  (7)
+PASS            treeSize matches head
+PASS            RFC 9162 path from JCS(receipt) reaches the head's root
+== Bitcoin anchor (claim 4)
+PASS            head-38641.json == JCS(batchHead.record)
+PASS            stampedDigest == sha256(head file)
+PASS            stampedDigest != headDigest (two different values, as the notes say)
+PASS            bundle otsProof (base64) == the .ots file
+PASS            OTS file digest (sha256) == stampedDigest
+   walked to Bitcoin block 980155, merkle root 696debe3ea78f50a058155336dda9f15765d981a435175902343e3ee2b2298a6 (display order)
+PASS            merkle root == OUR node's block 980155 header  (block time 1797262717)
+PASS            Bitcoin height in proof == bundle bitcoinBlockHeight
+== Sepolia anchor (claim 5)
+PASS            Sepolia head(1352) first word == headDigest  (0x707d7d55158b7e70...)
+
+RESULT: 0 FAIL, 1 UNDERSPECIFIED, 22 PASS

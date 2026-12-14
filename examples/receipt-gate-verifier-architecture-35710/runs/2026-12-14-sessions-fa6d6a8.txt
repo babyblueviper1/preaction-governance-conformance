@@ -1,0 +1,60 @@
+PASS            gate fingerprint = sha256(public key) = index.json
+PASS            45 records: Ed25519 over JCS(record) under the gate key
+PASS            sequence 1..N, no gap
+PASS            previousRecordDigest = sha256(JCS(previous record))
+PASS            10 user statements: Ed25519 over JCS(statement), key fingerprint = userKeyFingerprint
+PASS            6 batch heads: RFC 9162 root, headDigest = sha256(JCS(head)), previousHeadDigest chain
+PASS            6 scenarios: sessionDigest = sha256(utf8(session_id))
+PASS            refused attempts left no receipt (no record carries the stranger key)
+== marks (idle rule, override inside maintenance)
+PASS            mark #11: lastEventSeq #10 is the session's latest activity receipt, issuedAt = lastEventAt
+PASS            mark #11: issuedAt - lastEventAt >= markIdleMs  (1817 ms >= 1500)
+PASS            mark #18: lastEventSeq #16 is the session's latest activity receipt, issuedAt = lastEventAt
+PASS            mark #18: issuedAt - lastEventAt >= markIdleMs  (1823 ms >= 1500)
+PASS            mark #18: owner override inside a maintenance interval in the chain  (on #17, off #19)
+PASS            mark #24: lastEventSeq #22 is the session's latest activity receipt, issuedAt = lastEventAt
+PASS            mark #24: issuedAt - lastEventAt >= markIdleMs  (1819 ms >= 1500)
+== session attestations (recomputed from the signed records)
+PASS            attestation #6: chainHeadDigest = its previousRecordDigest
+PASS            attestation #6: receiptCount = session records in #1..#5  (4 vs 4)
+PASS            attestation #6: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #6: marks = every mark in range, in order  (0 mark(s))
+PASS            attestation #6: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'agent', 'receipt': 5})
+PASS            attestation #6: termination.boundKeyFingerprint = the session's bound key
+PASS            attestation #12: chainHeadDigest = its previousRecordDigest
+PASS            attestation #12: receiptCount = session records in #8..#11  (4 vs 4)
+PASS            attestation #12: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #12: marks = every mark in range, in order  (1 mark(s))
+PASS            attestation #12: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'key', 'receipt': 11})
+PASS            attestation #12: termination.boundKeyFingerprint = the session's bound key
+PASS            attestation #20: chainHeadDigest = its previousRecordDigest
+PASS            attestation #20: receiptCount = session records in #14..#18  (4 vs 4)
+PASS            attestation #20: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #20: marks = every mark in range, in order  (1 mark(s))
+PASS            attestation #20: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'owner-override', 'receipt': 18})
+PASS            attestation #20: termination.boundKeyFingerprint = the session's bound key
+PASS            attestation #27: chainHeadDigest = its previousRecordDigest
+PASS            attestation #27: receiptCount = session records in #22..#26  (5 vs 5)
+PASS            attestation #27: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #27: marks = every mark in range, in order  (1 mark(s))
+PASS            attestation #27: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'agent', 'receipt': 26})
+PASS            attestation #27: termination.boundKeyFingerprint = the session's bound key
+PASS            attestation #35: chainHeadDigest = its previousRecordDigest
+PASS            attestation #35: receiptCount = session records in #29..#34  (6 vs 6)
+PASS            attestation #35: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #35: marks = every mark in range, in order  (0 mark(s))
+PASS            attestation #35: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'agent', 'receipt': 34})
+PASS            attestation #35: termination.boundKeyFingerprint = the session's bound key
+PASS            attestation #42: chainHeadDigest = its previousRecordDigest
+PASS            attestation #42: receiptCount = session records in #37..#41  (5 vs 5)
+PASS            attestation #42: sessionReceiptsDigest recomputes  (sha256(JCS([record digests])))
+PASS            attestation #42: marks = every mark in range, in order  (0 mark(s))
+PASS            attestation #42: termination (route, receipt) = last end/mark not followed by activity  ({'route': 'agent', 'receipt': 41})
+PASS            attestation #42: termination.boundKeyFingerprint = the session's bound key
+
+RESULT: 0 FAIL, 0 UNDERSPECIFIED, 51 PASS
+
+== mutants (each must FAIL)
+PASS            mutant fails: S4 attestation marks emptied  (4 checks fail)
+PASS            mutant fails: mark #11 markIdleMs raised  (4 checks fail)
+PASS            mutant fails: tool-use #4 decision flipped  (3 checks fail)

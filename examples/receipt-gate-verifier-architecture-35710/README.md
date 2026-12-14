@@ -10,6 +10,58 @@ with our own code and our own Bitcoin node, not theirs.
 `<bundle dir>` is a `proof.json` + `anchors/` export from the gate (ask the gate owner for one, or export your own). `<notice folder>`
 is the public rotation notice below. Nothing here signs anything.
 
+## Second round (2026-12-14): an action receipt and the session attestations
+
+The first run left two claims unexercised (see "What a pass does not say" below). The gate owner then sent one real action receipt
+and the synthetic session-lifecycle pack built for another reviewer. Both are pinned here by hash and **not republished**; ask the
+gate owner for them. The same `check_bundle.py` runs on the receipt (one generalisation: the head-to-head link is only checked when
+the bundle's receipt is itself a batch head, as #35710 was; otherwise it reports SKIP), and a new `check_sessions.py`, written from
+the pack's README and its signed data alone (the pack's own `verify-synthetic.mjs` was not read or run), checks the attestations.
+
+| input | sha256 | from |
+| --- | --- | --- |
+| `receipt-38585-proof-2026-12-14T171236.zip` | `d501813c…cf53f11` | sent by the gate owner 2026-12-14 |
+| its `proof.json` | `f6e16a79…96110347` | inside that zip |
+| `head-38641.json` (= the `.ots` stamped digest) | `95fcd222…ffb246462` | inside that zip |
+| `receipt-gate-session-lifecycle-review-v2-fa6d6a8.zip` | `91d0edb7…cb63fdd5` | sent by the gate owner 2026-12-14; pack at gate commit `fa6d6a8a2a44f9b05a39f037311a165cf4cf9bcf` |
+| its `synthetic/index.json` | `817b5c43…f622b9` | inside that zip |
+| its `synthetic/receipts.jsonl` | `f36fa7de…a230c9` | inside that zip |
+
+Full zip hashes: `d501813cfad5938e322bba04a0efda193c5a38097643590b39aa3e948cf53f11` (receipt) and
+`91d0edb761860f64e3d7d2de4a34a6d6fa0fdcd6e359d8a4a5051d33cb63fdd5` (pack).
+
+**Action receipt #38585** (`runs/2026-12-14-action-receipt-38585.txt`): 22 PASS, 1 SKIP, 1 UNDERSPECIFIED, 0 FAIL. Five Ed25519
+signatures under the current key; RFC 9162 inclusion at index 7; `headDigest = sha256(JCS(head))`; the `.ots` walks to Bitcoin block
+980155 and its merkle root matches our own node; Sepolia `head(1352)` holds the headDigest. The SKIP is the head-to-head link (a
+`tool-use` record is not a batch head). The sealed-content claim, as far as a public proof can carry it: the `commitment` is a field
+of the signed record, so the signature, inclusion and both anchors fix it. Whether it **opens** to a given content is UNDERSPECIFIED:
+the notes give no preimage rule and the bundle carries no plaintext, by design.
+
+**Session attestations** (`runs/2026-12-14-sessions-fa6d6a8.txt`): 51 PASS, 0 FAIL, 0 UNDERSPECIFIED. 45 records signed and chained;
+10 user statements verify under their own keys; 6 batch heads recompute; every scenario's `sessionDigest = sha256(utf8(session_id))`;
+no record carries the stranger key (the refused attempts left no receipt). For the three marks: `lastEventSeq` is the session's
+latest activity receipt, its `issuedAt` equals `lastEventAt`, and the idle gap (1,817 / 1,823 / 1,819 ms) is at least `markIdleMs`
+(1,500); the owner override (#18) sits inside the maintenance interval turned on at #17 and off at #19. For all six attestations,
+`receiptCount`, `marks`, `termination` (route, receipt, bound key) and `chainHeadDigest` recompute from the signed records alone.
+Three tampered copies (S4's `marks` emptied, a mark's `markIdleMs` raised, a tool-use decision flipped) each fail.
+
+Findings from this round, both for the notes rather than the data:
+- **`sessionReceiptsDigest` has no stated preimage** in the pack. The checker tries the obvious readings and all six match one:
+  `sha256(JCS([sha256(JCS(record)) for each record of the session in seqFrom..seqTo, in order]))`, digests as `sha256:<hex>`
+  strings. Worth one line in the notes so a reader does not have to search for it.
+- **The pack's README says batches are hourly "so none in this run"**, while the chain holds six batch heads, each `closedBy:
+  "session attested"`. That matches the Verifier notes (batches also close on attestation); the README line is the one out of step.
+
+What this round still does not say: a mark shows the owner's key declared the session over, not that the agent stopped; times are the
+gate's own clock; the session pack is synthetic, on a throwaway gate with throwaway keys.
+
+The first-round run below was made without a Sepolia endpoint (41 PASS, 1 SKIP). The same run with `--sepolia-rpc` is
+`runs/2026-12-14-bundle-35710-with-sepolia.txt`: 42 PASS, 1 FINDING, 0 FAIL. An identical copy of the first-round checker (same
+sha256) and that run were also published at
+[babyblueviper1/invinoveritas `examples/receipt-gate-check` (f0e9a2192)](https://github.com/babyblueviper1/invinoveritas/tree/f0e9a2192/examples/receipt-gate-check);
+this folder is the one we keep up to date. The first round ran `check_bundle.py` sha256 `ef31ac84…63063d`; the second-round
+version (`ef2a3e84…640c288`, the only change is the SKIP above plus the commitment lines) reproduces it, as the with-Sepolia run shows.
+
 ## Context
 
 Same request as our [`key-rotation-vertice-35709`](../key-rotation-vertice-35709) check: could someone holding only a bundle, the
@@ -62,7 +114,7 @@ naming gap — document the meaning next to the field, and use `cutoffRecordDige
 ## What a pass does not say
 
 - **This bundle is a batch head, not an action receipt.** It exercises inclusion, the head chain and both anchors, not the
-  sealed-content claim a real action receipt would carry, and not a session attestation. Neither was in scope for this run.
+  sealed-content claim a real action receipt would carry, and not a session attestation. Both are covered by the second round above.
 - **The new pin itself must reach a relying party through a channel other than this bundle.** This check received it a second time,
   directly from the gate owner over Telegram — a second channel, but still a channel the gate owner controls. It is not a
   cross-reader attestation.
