@@ -2,15 +2,23 @@
 """flyai_8547_check.py (2026-12-14) -- outside check of fly.ai's ERC-8547 anchored days, our own code (not their verify.mjs).
 Per day file: every log's ML-DSA-65 signature (dilithium_py), every log/look leaf recomputed, the ERC-8547 root rebuilt
 (leaf = keccak(0x00||d), node = keccak(0x01||l||r), odd last node moves up), root == FlyLogRootsV2.rootOf(uint32 day) on Robinhood
-Chain (eth_call), and the anchor tx's receipt carries a log from FlyLogRootsV2 containing this root.
-NOT evaluated: validator EIP-712 signatures, entries roots vs trade lines, completeness reports, /looks proofs.
+Chain (eth_call), the anchor tx's receipt carries a log from FlyLogRootsV2 containing this root, and every validatorSignatures
+entry is a secp256k1 signature that recovers to its own "key" over the EIP-712 digest of AnchorDay(day, root, agents) under
+domain FlyLogRoots v2 (chainId 4663, verifyingContract V2) -- per Alex (fly.ai), 2026-12-14.
+NOT evaluated: whether the on-chain DayAnchored event's own validator-wallet list matches these keys, entries roots vs trade
+lines, completeness reports, /looks proofs.
 usage: python3 -I flyai_8547_check.py <dir with days/*.json> [RPC]"""
 import glob, json, os, sys, urllib.request
 from Crypto.Hash import keccak
 from dilithium_py.ml_dsa import ML_DSA_65
+from eth_account import Account
+from eth_account.messages import encode_typed_data
 
 V2 = "0x934410886bad7f8060813b42153eae6914539c30"; LEAF_V2_FROM_DAY = 20793
 AGENT_REGISTRY = "eip155:4663:0x8004a169fb4a3325136eb29fa0ceb6d2e539a432"
+EIP712_DOMAIN = {"name": "FlyLogRoots", "version": "2", "chainId": 4663, "verifyingContract": V2}
+EIP712_TYPES = {"AnchorDay": [{"name": "day", "type": "uint32"}, {"name": "root", "type": "bytes32"},
+                              {"name": "agents", "type": "uint32"}]}
 k = lambda b: keccak.new(digest_bits=256, data=b).digest()
 hb = lambda h: bytes.fromhex(h[2:] if h.startswith("0x") else h)
 
@@ -57,7 +65,17 @@ def main():
         rc = rpc(url, "eth_getTransactionReceipt", [day["anchorTx"]])
         hit = rc and rc["status"] == "0x1" and any(lg["address"].lower() == V2 and day["root"][2:].lower() in (lg["data"] + "".join(lg["topics"])).lower() for lg in rc["logs"])
         if not hit: fails.append("anchor tx receipt has no FlyLogRootsV2 log with this root")
-        print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
+        vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0
+        for v in vsigs:
+            msg = encode_typed_data(domain_data=EIP712_DOMAIN, message_types=EIP712_TYPES,
+                                     message_data={"day": n, "root": v["root"], "agents": day["agents"]})
+            try:
+                rec = Account.recover_message(msg, signature=v["signature"])
+            except Exception as e:
+                fails.append(f"validator sig {v.get('key')} unrecoverable ({e})"); continue
+            if rec.lower() == v["key"].lower(): valok += 1
+            else: fails.append(f"validator sig {v.get('key')} recovers to {rec}, not its own key")
+        print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
         allok &= not fails
     print("ALL PASS" if allok else "FAILURES ABOVE"); sys.exit(0 if allok else 1)
 

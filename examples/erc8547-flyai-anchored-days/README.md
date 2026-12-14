@@ -12,26 +12,37 @@ Per day it checks:
 - every leaf: pq-leaf-v1 = keccak256(0x00 || message); pq-leaf-v2 (from day 20793) = keccak256(0x03 || keccak256(message) || keccak256(signature)); looks = keccak256(0x04 || keccak256(lookMessage)), with lookMessage rebuilt from the look record;
 - the ERC-8547 root over the leaves in file order (leaf = keccak256(0x00 || d), node = keccak256(0x01 || l || r), an odd last node moves up);
 - that root equals `FlyLogRootsV2.rootOf(uint32 day)` at `0x934410886bad7f8060813b42153eae6914539c30` on Robinhood Chain (eth_call);
-- the anchor transaction succeeded and carries a FlyLogRootsV2 log containing that root.
+- the anchor transaction succeeded and carries a FlyLogRootsV2 log containing that root;
+- (added 2026-12-14, Alex/fly.ai named the digest) every `validatorSignatures` entry is a secp256k1 signature that recovers
+  to its own `key`, over the EIP-712 digest of `AnchorDay(uint32 day,bytes32 root,uint32 agents)` under domain
+  `EIP712Domain(name="FlyLogRoots",version="2",chainId=4663,verifyingContract=0x9344…c30)`, with `day`/`root` from the file
+  and `agents` from the file's own `agents` count.
 
-Not checked here: the validators' EIP-712 `AnchorDay` signatures, each log's entries root against its trade lines, the /looks
-proofs, and the completeness reports (fly.ai's own check of its own logs, which the root does not cover).
+Not checked here: whether the on-chain `DayAnchored` event's own validator-wallet list matches these keys, each log's
+entries root against its trade lines, the /looks proofs, and the completeness reports (fly.ai's own check of its own logs,
+which the root does not cover).
 
-## Result (2026-12-14 01:3x UTC, public RPC)
+## Result (2026-12-14, public RPC)
 
-| day | logs (ML-DSA-65 OK) | looks | root | on chain | anchor tx |
-|---|---|---|---|---|---|
-| 2026-12-04 | 24 / 24 | 0 | 0xecf21339c70a… | equal | OK |
-| 2026-12-05 | 10 / 10 | 0 | 0x56358362b2b3… | equal | OK |
-| 2026-12-06 | 10 / 10 | 0 | 0x605c002ed9d9… | equal | OK |
-| 2026-12-07 | 9 / 9 | 0 | 0x925f989845ce… | equal | OK |
-| 2026-12-08 | 12 / 12 | 0 | 0x6815917b96fe… | equal | OK |
-| 2026-12-09 | 6 / 6 | 0 | 0x788a0f97d7c5… | equal | OK |
-| 2026-12-10 | 15 / 15 | 9 | 0x3aa82ba2660c… | equal | OK |
-| 2026-12-11 | 14 / 14 | 12 | 0xaaa74f8ce059… | equal | OK |
+| day | logs (ML-DSA-65 OK) | looks | validators OK | root | on chain | anchor tx |
+|---|---|---|---|---|---|---|
+| 2026-12-04 | 24 / 24 | 0 | 4 / 4 | 0xecf21339c70a… | equal | OK |
+| 2026-12-05 | 10 / 10 | 0 | 3 / 3 | 0x56358362b2b3… | equal | OK |
+| 2026-12-06 | 10 / 10 | 0 | 3 / 3 | 0x605c002ed9d9… | equal | OK |
+| 2026-12-07 | 9 / 9 | 0 | 3 / 3 | 0x925f989845ce… | equal | OK |
+| 2026-12-08 | 12 / 12 | 0 | 5 / 5 | 0x6815917b96fe… | equal | OK |
+| 2026-12-09 | 6 / 6 | 0 | 3 / 3 | 0x788a0f97d7c5… | equal | OK |
+| 2026-12-10 | 15 / 15 | 9 | 3 / 3 | 0x3aa82ba2660c… | equal | OK |
+| 2026-12-11 | 14 / 14 | 12 | 3 / 3 | 0xaaa74f8ce059… | equal | OK |
 
-ALL PASS: 100 signatures, 21 looks, 8 roots. Mutation: changing `"fly":85` to `86` in one 12-11 message fails that
-signature, that leaf and the day root (the on-chain root no longer matches the file).
+ALL PASS: 100 signatures, 21 looks, 24 validator signatures, 8 roots. Mutations that must fail (both run, both do):
+changing `"fly":85` to `86` in one 12-11 message fails that signature, that leaf and the day root (the on-chain root no
+longer matches the file); flipping a byte inside one validator signature, or changing its `key` field to an address it
+doesn't recover to, fails that one validator check without touching the other two or the day's own PASS/FAIL on logs/root.
 
-What a pass does not say: that the trade logs are complete (the root commits to what was logged, not to what was left out),
-or anything about the 12-10/12-11 completeness reports, which are fly.ai checking its own logs.
+What a pass does not say: that the trade logs are complete (the root commits to what was logged, not to what was left
+out); that the on-chain `DayAnchored` event counted the same validator set (not checked here); or anything about the
+12-10/12-11 completeness reports, which are fly.ai checking its own logs.
+
+New dependency for the validator check: `eth_account` (EIP-712 structured-data encode + ECDSA recover), alongside the
+existing `pycryptodome` and `dilithium_py`.
