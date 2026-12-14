@@ -5,8 +5,13 @@ Per day file: every log's ML-DSA-65 signature (dilithium_py), every log/look lea
 Chain (eth_call), the anchor tx's receipt carries a log from FlyLogRootsV2 containing this root, and every validatorSignatures
 entry is a secp256k1 signature that recovers to its own "key" over the EIP-712 digest of AnchorDay(day, root, agents) under
 domain FlyLogRoots v2 (chainId 4663, verifyingContract V2) -- per Alex (fly.ai), 2026-12-14.
-NOT evaluated: whether the on-chain DayAnchored event's own validator-wallet list matches these keys, entries roots vs trade
-lines, completeness reports, /looks proofs.
+Also (2026-12-14, ABI + mapping rule from Alex): the anchor tx's DayAnchored(uint32 indexed day, bytes32 root, uint32 agents,
+address[] validators) event carries this day, root and agents, and its wallet list equals the wallets of the validator keys recovered
+from the signatures SUBMITTED IN THE ANCHOR TX (calldata) AS OF THE ANCHOR -- key -> wallet replayed from ValidatorSet(wallet indexed, key indexed) events strictly before the anchor
+tx (walletOf is mutable: a wallet that later moved to a new key maps to zero today), deduplicated by wallet. Signatures that
+are in the day file but not in the anchor tx calldata are reported as "file-only" (the contract never saw them), not failed.
+NOT evaluated: entries roots vs trade lines, completeness reports, /looks proofs, whether each key was isValidator at the anchor
+beyond having a wallet mapped (the replay mirrors walletOf, not a separate validator flag).
 usage: python3 -I flyai_8547_check.py <dir with days/*.json> [RPC]"""
 import glob, json, os, sys, urllib.request
 from Crypto.Hash import keccak
@@ -19,6 +24,9 @@ AGENT_REGISTRY = "eip155:4663:0x8004a169fb4a3325136eb29fa0ceb6d2e539a432"
 EIP712_DOMAIN = {"name": "FlyLogRoots", "version": "2", "chainId": 4663, "verifyingContract": V2}
 EIP712_TYPES = {"AnchorDay": [{"name": "day", "type": "uint32"}, {"name": "root", "type": "bytes32"},
                               {"name": "agents", "type": "uint32"}]}
+DAY_ANCHORED = "0x9f365a95ce9d93f15576bb24a2778a94d88c606bff14fae2c6e966e212026e54"
+VALIDATOR_SET = "0xae4e8ea4dbc2ca24cbdb325a1b328d6a2401757cb7e2be71fbc628f262771cd5"
+LOG_SPAN = 9_000_000   # public RPC caps eth_getLogs at 10M blocks per request
 k = lambda b: keccak.new(digest_bits=256, data=b).digest()
 hb = lambda h: bytes.fromhex(h[2:] if h.startswith("0x") else h)
 
@@ -40,10 +48,32 @@ def rpc(url, method, params):
                                  {"content-type": "application/json", "user-agent": "outside-check/1.0"})
     return json.load(urllib.request.urlopen(req, timeout=30))["result"]
 
+def validator_set_logs(url, to_block):
+    """every ValidatorSet log of V2 from block 0 to to_block, ordered (block, logIndex)"""
+    out, lo = [], 0
+    while lo <= to_block:
+        hi = min(lo + LOG_SPAN - 1, to_block)
+        out += rpc(url, "eth_getLogs", [{"address": V2, "topics": [VALIDATOR_SET], "fromBlock": hex(lo), "toBlock": hex(hi)}])
+        lo = hi + 1
+    return sorted(out, key=lambda g: (int(g["blockNumber"], 16), int(g["transactionIndex"], 16), int(g["logIndex"], 16)))
+
+def wallets_as_of(vs_logs, block, txi):
+    """key -> wallet replayed from ValidatorSet events strictly before (block, txi); a wallet moving to a new key unmaps its old key"""
+    key_wallet, wallet_key = {}, {}
+    for g in vs_logs:
+        if (int(g["blockNumber"], 16), int(g["transactionIndex"], 16)) >= (block, txi): break
+        w = "0x" + g["topics"][1][-40:]; kk = "0x" + g["topics"][2][-40:]
+        old = wallet_key.get(w)
+        if old: key_wallet.pop(old, None)
+        if int(kk, 16): key_wallet[kk] = w; wallet_key[w] = kk
+        else: wallet_key.pop(w, None)
+    return key_wallet
+
 def main():
     d = sys.argv[1]; url = sys.argv[2] if len(sys.argv) > 2 else "https://rpc.mainnet.chain.robinhood.com"
     sel = k(b"rootOf(uint32)")[:4].hex(); allok = True
-    for f in sorted(glob.glob(os.path.join(d, "days", "*.json"))):
+    files = sorted(glob.glob(os.path.join(d, "days", "*.json"))); vs_logs = None
+    for f in files:
         day = json.load(open(f)); n = day["dayNumber"]; fails = []; leaves = []; nsig = nlook = 0
         for L in day["leaves"]:
             if L.get("kind") == "look" or "look" in L:
@@ -65,7 +95,8 @@ def main():
         rc = rpc(url, "eth_getTransactionReceipt", [day["anchorTx"]])
         hit = rc and rc["status"] == "0x1" and any(lg["address"].lower() == V2 and day["root"][2:].lower() in (lg["data"] + "".join(lg["topics"])).lower() for lg in rc["logs"])
         if not hit: fails.append("anchor tx receipt has no FlyLogRootsV2 log with this root")
-        vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0
+        vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0; reckeys = []
+        txin = (rpc(url, "eth_getTransactionByHash", [day["anchorTx"]]) or {}).get("input", "").lower(); fileonly = []
         for v in vsigs:
             msg = encode_typed_data(domain_data=EIP712_DOMAIN, message_types=EIP712_TYPES,
                                      message_data={"day": n, "root": v["root"], "agents": day["agents"]})
@@ -73,9 +104,31 @@ def main():
                 rec = Account.recover_message(msg, signature=v["signature"])
             except Exception as e:
                 fails.append(f"validator sig {v.get('key')} unrecoverable ({e})"); continue
+            if v["signature"].lower().replace("0x", "")[:130] in txin: reckeys.append(rec.lower())
+            else: fileonly.append(rec.lower())   # in the day file, not submitted in the anchor tx: the contract never saw it
             if rec.lower() == v["key"].lower(): valok += 1
             else: fails.append(f"validator sig {v.get('key')} recovers to {rec}, not its own key")
-        print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
+        ev = [lg for lg in (rc["logs"] if rc else []) if lg["address"].lower() == V2 and lg["topics"][0].lower() == DAY_ANCHORED
+              and int(lg["topics"][1], 16) == n]
+        evtag = "event FAIL"
+        if len(ev) != 1: fails.append(f"anchor tx has {len(ev)} DayAnchored({n}) events, expected 1")
+        else:
+            w = [ev[0]["data"][2 + 64 * i: 2 + 64 * (i + 1)] for i in range(len(ev[0]["data"][2:]) // 64)]
+            eroot, eagents, nw = "0x" + w[0], int(w[1], 16), int(w[3], 16)
+            ewallets = ["0x" + x[-40:] for x in w[4:4 + nw]]
+            if eroot != day["root"].lower(): fails.append(f"DayAnchored root {eroot[:14]} != file")
+            if eagents != day["agents"]: fails.append(f"DayAnchored agents {eagents} != file {day['agents']}")
+            if vs_logs is None:
+                vs_logs = validator_set_logs(url, max(int(rpc(url, "eth_getTransactionReceipt", [json.load(open(x))["anchorTx"]])["blockNumber"], 16) for x in files))
+            kw = wallets_as_of(vs_logs, int(rc["blockNumber"], 16), int(rc["transactionIndex"], 16))
+            exp = []
+            for kk in reckeys:
+                if kk in kw and kw[kk] not in exp: exp.append(kw[kk])
+            unmapped = [kk for kk in reckeys if kk not in kw]
+            if sorted(exp) != sorted(x.lower() for x in ewallets):
+                fails.append(f"DayAnchored wallets {sorted(ewallets)} != recovered keys' wallets as of anchor {sorted(exp)} (unmapped keys {unmapped})")
+            evtag = (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}"
+        print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} {evtag} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
         allok &= not fails
     print("ALL PASS" if allok else "FAILURES ABOVE"); sys.exit(0 if allok else 1)
 

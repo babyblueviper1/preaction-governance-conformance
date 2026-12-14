@@ -18,9 +18,16 @@ Per day it checks:
   `EIP712Domain(name="FlyLogRoots",version="2",chainId=4663,verifyingContract=0x9344…c30)`, with `day`/`root` from the file
   and `agents` from the file's own `agents` count.
 
-Not checked here: whether the on-chain `DayAnchored` event's own validator-wallet list matches these keys, each log's
-entries root against its trade lines, the /looks proofs, and the completeness reports (fly.ai's own check of its own logs,
-which the root does not cover).
+- (added 2026-12-14, Alex/fly.ai gave the ABI and the mapping rule) the anchor tx's `DayAnchored(uint32 indexed day, bytes32
+  root, uint32 agents, address[] validators)` event carries the file's day, root and agents, and its wallet list equals the
+  wallets of the validator keys recovered from the signatures **submitted in that transaction's calldata**, each key mapped
+  to its wallet **as of the anchor**: replayed from `ValidatorSet(address indexed wallet, address indexed key)` events before
+  the anchor tx (`walletOf` is mutable; a wallet that later moved to a new key maps to zero today), deduplicated by wallet.
+  `eth_getLogs` is read in 9M-block spans (public RPC caps a request at 10M blocks).
+
+Not checked here: each log's entries root against its trade lines, the /looks proofs, the completeness reports (fly.ai's
+own check of its own logs, which the root does not cover), and any validator condition beyond having a wallet mapped
+(the replay mirrors `walletOf`, not a separate validator flag).
 
 ## Result (2026-12-14, public RPC)
 
@@ -35,7 +42,16 @@ which the root does not cover).
 | 2026-12-10 | 15 / 15 | 9 | 3 / 3 | 0x3aa82ba2660c… | equal | OK |
 | 2026-12-11 | 14 / 14 | 12 | 3 / 3 | 0xaaa74f8ce059… | equal | OK |
 
-ALL PASS: 100 signatures, 21 looks, 24 validator signatures, 8 roots. Mutations that must fail (both run, both do):
+ALL PASS: 100 signatures, 21 looks, 24 validator signatures, 8 roots, 8 DayAnchored events (wallet lists match on all 8).
+
+Two day files carry one validator signature each that is **not in the anchor transaction** (12-04 key `0x77511b76…`,
+12-08 key `0x73c80e2d…`): the signature is valid over the day's digest, but the contract never saw it, so it is not counted
+on chain. The checker reports these as `file-only`, not as failures. A first version that counted every file signature
+failed 12-08 (5 keys vs 4 event wallets) and passed 12-04 only because `0x77511b76…` had no wallet yet: our model was wrong,
+not the anchor.
+
+Control: for 12-11 (anchor block 136,694,401) key `0x655615b3…` maps to wallet `0x6fb52f9c…` as of the anchor and to nothing
+with today's mapping, which is the rotation case fly.ai named; a checker that used today's `walletOf` would fail that day. Mutations that must fail (both run, both do):
 changing `"fly":85` to `86` in one 12-11 message fails that signature, that leaf and the day root (the on-chain root no
 longer matches the file); flipping a byte inside one validator signature, or changing its `key` field to an address it
 doesn't recover to, fails that one validator check without touching the other two or the day's own PASS/FAIL on logs/root.
