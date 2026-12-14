@@ -96,7 +96,7 @@ def main():
         rc = rpc(url, "eth_getTransactionReceipt", [day["anchorTx"]])
         hit = rc and rc["status"] == "0x1" and any(lg["address"].lower() == V2 and day["root"][2:].lower() in (lg["data"] + "".join(lg["topics"])).lower() for lg in rc["logs"])
         if not hit: fails.append("anchor tx receipt has no FlyLogRootsV2 log with this root")
-        vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0; reckeys = []
+        vsigs = day.get("validatorSignatures", []); nval = len(vsigs); valok = 0; reckeys = []; rsn = {"knif": 0, "after": 0, "none": 0}
         txin = (rpc(url, "eth_getTransactionByHash", [day["anchorTx"]]) or {}).get("input", "").lower(); fileonly = []; nflag = 0
         for v in vsigs:
             msg = encode_typed_data(domain_data=EIP712_DOMAIN, message_types=EIP712_TYPES,
@@ -130,9 +130,25 @@ def main():
             for kk in reckeys:
                 if kk in kw and kw[kk] not in exp: exp.append(kw[kk])
             unmapped = [kk for kk in reckeys if kk not in kw]
+            # (2026-12-14, third package, Alex msg 7953) every inAnchorTx false carries a reason. key-not-in-force is checked
+            # here against the same as-of-anchor replay; after-submission rests on fly.ai's own receivedAt, so only its
+            # checkable half (the key WAS in force) is checked and the ordering is reported as declared, not verified.
+            for v in vsigs:
+                r = v.get("reason"); kk = v["key"].lower(); vw = (v.get("wallet") or "").lower()
+                if r is None:
+                    if "inAnchorTx" in v and not v["inAnchorTx"]: rsn["none"] += 1
+                    continue
+                if v.get("inAnchorTx") is True: fails.append(f"validator sig {kk} has reason {r!r} but inAnchorTx true"); continue
+                if r == "key-not-in-force":
+                    if kw.get(kk) == vw: fails.append(f"validator sig {kk}: reason key-not-in-force, but it IS {vw}'s key at the anchor")
+                    else: rsn["knif"] += 1
+                elif r == "after-submission":
+                    if kw.get(kk) != vw: fails.append(f"validator sig {kk}: reason after-submission, but not {vw}'s key at the anchor")
+                    else: rsn["after"] += 1
+                else: fails.append(f"validator sig {kk}: unknown reason {r!r}")
             if sorted(exp) != sorted(x.lower() for x in ewallets):
                 fails.append(f"DayAnchored wallets {sorted(ewallets)} != recovered keys' wallets as of anchor {sorted(exp)} (unmapped keys {unmapped})")
-            evtag = (f"inAnchorTx {nflag}/{nval} checked " if nflag else "") + (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}"
+            evtag = (f"inAnchorTx {nflag}/{nval} checked " if nflag else "") + (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}" + (f" reasons: key-not-in-force {rsn['knif']} checked on chain, after-submission {rsn['after']} key-in-force checked / order declared (receivedAt)" if rsn['knif'] or rsn['after'] else "") + (f", {rsn['none']} false flag(s) without a reason" if rsn['none'] else "")
         print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} {evtag} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
         allok &= not fails
     print("ALL PASS" if allok else "FAILURES ABOVE"); sys.exit(0 if allok else 1)

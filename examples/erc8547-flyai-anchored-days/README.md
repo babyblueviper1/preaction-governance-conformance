@@ -2,8 +2,9 @@
 
 Our own code, not fly.ai's `verify.mjs`: Python, `pycryptodome` (keccak) and `dilithium-py` (ML-DSA-65).
 
-Input: `erc8547-anchored-days.zip` as fly.ai shared it on 2026-12-13
-(sha256 `ea57164e31c313d02cdc3423f9556e7e99daf7e8a4e20af23fac96da5741b1bb`).
+Input: `erc8547-anchored-days.zip` as fly.ai shared it on 2026-12-14 (third package, with exclusion reasons)
+(sha256 `2f3802f97a1696938c9c3f3d90756c4c94709c1e5adee4ca90aae98c11a1a651`; the first, 2026-12-13, was
+`ea57164e31c313d02cdc3423f9556e7e99daf7e8a4e20af23fac96da5741b1bb`). Leaves, roots and signatures are unchanged between them.
 
     unzip erc8547-anchored-days.zip && python3 check_days.py erc8547-anchored-days [RPC]
 
@@ -26,8 +27,14 @@ Per day it checks:
   `eth_getLogs` is read in 9M-block spans (public RPC caps a request at 10M blocks).
 - (added 2026-12-14, second package) where a `validatorSignatures` entry carries fly.ai's `inAnchorTx` flag, the flag equals
   whether that signature is actually in the anchor transaction's calldata.
+- (added 2026-12-14, third package) where an `inAnchorTx: false` entry carries a `reason`:
+  `key-not-in-force` must hold on chain (the key is not its wallet's key in the as-of-anchor replay above);
+  `after-submission` has only its checkable half checked (the key WAS its wallet's key at the anchor). The ordering itself
+  (the signature arrived after the ones the anchor tx carries) rests on fly.ai's own `receivedAt` and the anchor block's
+  one-second timestamp, so it is reported as declared, not verified. A reason on a `true` flag, or an unknown reason, fails.
+  Falsification: swapping the two reasons (12-04 -> after-submission, 12-08 -> key-not-in-force) fails both days.
 
-Not checked here: each log's entries root against its trade lines, the /looks proofs, the completeness reports (fly.ai's
+Not checked here: `receivedAt` (fly.ai's server record), each log's entries root against its trade lines, the /looks proofs, the completeness reports (fly.ai's
 own check of its own logs, which the root does not cover), and any validator condition beyond having a wallet mapped
 (the replay mirrors `walletOf`, not a separate validator flag).
 
@@ -76,3 +83,7 @@ fly.ai added `inAnchorTx` to every validator signature after we reported the two
 - fly.ai's account of the 12-04 signature checks out on chain: wallet `0xb7d4…` set key `0x7751…` at block 131,427,617 and replaced it at
   131,443,902, before that day's anchor (133,214,783), so it is an old-key signature the contract would not count.
 - Mutation: setting the 12-08 `0x73c8…` flag to true fails, naming that key ("inAnchorTx=True but calldata says False").
+
+Third package (2026-12-14): ALL PASS again; 27 validator signatures, 25 in the anchor transactions and 2 not:
+12-04 `0x7751…` key-not-in-force (confirmed on chain), 12-08 `0x73c8…` after-submission (key in force confirmed;
+order declared by fly.ai's receivedAt, not checkable on chain).
