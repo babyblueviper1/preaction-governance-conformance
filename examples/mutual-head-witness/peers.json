@@ -11,7 +11,7 @@
   "chain_file": "data/invinoveritas_chain_281_561.jsonl",
   "holds_file": "data/invinoveritas_holds_of_jidec.jsonl",
   "declaration_files": ["data/log_a_declaration_checkpoint_448.event.json"],
-  "declaration_recipe": "a kind-1 event signed by A's key whose content is {record, record_sha256}; record.collisions[].entry lists declared entry-number collisions; sha256(canonical(record)) must equal record_sha256 (canonical = sorted keys, no spaces, ASCII, as in chain_recipe), the event's sha256 tag, and A's chained content_hash for the entry the event names",
+  "declaration_recipe": "a kind-1 event signed by A's key whose content is {record, record_sha256}; record.collisions[].entry lists declared entry-number collisions; sha256(canonical(record)) must equal record_sha256 (canonical = sorted keys, no spaces, ASCII, as spelled out in log B's chain_recipe), the event's sha256 tag, and A's chained content_hash for the entry the event names",
   "sources": {
    "chain": "GET https://api.babyblueviper.com/ledger (the chain block of each entry)",
    "holds": "the hold event ids, fetched from wss://nos.lol and wss://relay.primal.net",
