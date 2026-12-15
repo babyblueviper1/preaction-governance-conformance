@@ -1,0 +1,11 @@
+    carried 0x77511b76 -> day 20800 block 138251920 (+5037137), recovers to non-validator 0x1001c2a9 there; day 20800 wallets 3=match of 5 sigs in calldata
+2026-12-04 day#20791 logs 24 sigs OK 24 looks 0 root 0xecf21339c70a on-chain = anchor-tx OK validators 4/4 inAnchorTx 4/4 checked file-only sigs 1 event wallets 3=match reasons: key-not-in-force 1 checked on chain, after-submission 0 key-in-force checked / order declared (receivedAt) -> PASS
+2026-12-05 day#20792 logs 10 sigs OK 10 looks 0 root 0x56358362b2b3 on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+2026-12-06 day#20793 logs 10 sigs OK 10 looks 0 root 0x605c002ed9d9 on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+2026-12-07 day#20794 logs 9 sigs OK 9 looks 0 root 0x925f989845ce on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+    carried 0x73c80e2d -> day 20800 block 138251920 (+3957941), recovers to non-validator 0x42809bad there; day 20800 wallets 3=match of 5 sigs in calldata
+2026-12-08 day#20795 logs 12 sigs OK 12 looks 0 root 0x6815917b96fe on-chain = anchor-tx OK validators 5/5 inAnchorTx 5/5 checked file-only sigs 1 event wallets 4=match reasons: key-not-in-force 0 checked on chain, after-submission 1 key-in-force checked / order declared (receivedAt) -> PASS
+2026-12-09 day#20796 logs 6 sigs OK 6 looks 0 root 0x788a0f97d7c5 on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+2026-12-10 day#20797 logs 15 sigs OK 15 looks 9 root 0x3aa82ba2660c on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+2026-12-11 day#20798 logs 14 sigs OK 14 looks 12 root 0xaaa74f8ce059 on-chain = anchor-tx OK validators 3/3 inAnchorTx 3/3 checked event wallets 3=match -> PASS
+ALL PASS

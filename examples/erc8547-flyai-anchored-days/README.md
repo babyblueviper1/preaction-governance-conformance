@@ -87,3 +87,15 @@ fly.ai added `inAnchorTx` to every validator signature after we reported the two
 Third package (2026-12-14): ALL PASS again; 27 validator signatures, 25 in the anchor transactions and 2 not:
 12-04 `0x7751…` key-not-in-force (confirmed on chain), 12-08 `0x73c8…` after-submission (key in force confirmed;
 order declared by fly.ai's receivedAt, not checkable on chain).
+
+## Next-day bound (15 Dec 2026)
+
+Package `erc8547-anchored-days.zip` sha256 `2534bfbf9cac2bf2c0e69eedea148220a65042b91a4e434f3d7bd085cda2698e` (fly.ai, pinned by hash).
+Two validator signatures the day's own anchor did not carry (12-04 key 0x7751…, 12-08 key 0x73c8…) now name `carriedTx`, the 12-13
+anchor (day 20800, block 138,251,920). `check_days.py` now checks, for each: its bytes are in that tx's calldata; the tx is in a later
+block than the day's own anchor (+5,037,137 and +3,957,941 blocks); under day 20800's own digest it recovers to an address that is no
+validator key there, so it cannot count toward that quorum (Pavlo's point); and day 20800's DayAnchored wallets equal the wallets of
+the calldata signatures that do recover to in-force keys (3 of 5; key 0x73c8… appears twice and its wallet counts once, through the
+fresh signature). What it bounds: the block is an upper bound on when fly.ai held the signature; `receivedAt` stays fly.ai's claim.
+Result: all 8 days PASS. A copy with `carriedTx` pointed at an earlier anchor fails (`not in carriedTx calldata`).
+Output: `runs/package-2534bfbf-carriedtx.txt`.

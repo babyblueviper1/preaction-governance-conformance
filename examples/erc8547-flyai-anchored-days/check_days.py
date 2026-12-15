@@ -70,6 +70,56 @@ def wallets_as_of(vs_logs, block, txi):
         else: wallet_key.pop(w, None)
     return key_wallet
 
+def calldata_sigs(inp):
+    """anchorDay(uint32,bytes32,uint32,bytes[]) calldata -> (day, root, agents, [sig hex]); None if the layout differs"""
+    try:
+        b = bytes.fromhex(inp[2:] if inp.startswith("0x") else inp)[4:]
+        w = lambda i: int.from_bytes(b[32 * i:32 * i + 32], "big")
+        day, root, agents, off = w(0), "0x" + b[32:64].hex(), w(2), w(3)
+        n = int.from_bytes(b[off:off + 32], "big"); base = off + 32; out = []
+        for i in range(n):
+            o = base + int.from_bytes(b[base + 32 * i: base + 32 * i + 32], "big")
+            ln = int.from_bytes(b[o:o + 32], "big"); out.append("0x" + b[o + 32:o + 32 + ln].hex())
+        return day, root, agents, out
+    except Exception:
+        return None
+
+def check_carried(url, day, n, rc, vsigs, vs_logs_fn):
+    """(2026-12-15, fly.ai next-day bound, Alex msgs 7967/7977/7978; Pavlo 7972) a signature the day's own anchor did not carry may
+    carry `carriedTx`: a LATER anchorDay tx whose calldata holds its bytes. Checks: (1) bytes in that tx's calldata; (2) that tx is
+    in a later block than this day's anchor; (3) under the carrying day's own digest it recovers to no key in force there, so it
+    cannot count toward that day's quorum; (4) the carrying day's DayAnchored wallets equal the wallets of the signatures that do
+    recover to in-force keys under its digest (a key present twice counts once). The upper bound is a block, not receivedAt."""
+    fails, notes = [], []
+    for v in vsigs:
+        ct = v.get("carriedTx")
+        if not ct: continue
+        tx = rpc(url, "eth_getTransactionByHash", [ct]) or {}; crc = rpc(url, "eth_getTransactionReceipt", [ct]) or {}
+        inp = (tx.get("input") or "").lower(); sig = v["signature"].lower().replace("0x", "")[:130]
+        if sig not in inp: fails.append(f"carried sig {v['key'][:10]}: not in carriedTx calldata"); continue
+        if not crc or crc.get("status") != "0x1": fails.append(f"carried sig {v['key'][:10]}: carriedTx not a successful tx"); continue
+        cb, ab = int(crc["blockNumber"], 16), int(rc["blockNumber"], 16)
+        if cb <= ab: fails.append(f"carried sig {v['key'][:10]}: carriedTx block {cb} not after day anchor block {ab}")
+        dec = calldata_sigs(inp)
+        if not dec: fails.append(f"carried sig {v['key'][:10]}: carriedTx calldata is not anchorDay(uint32,bytes32,uint32,bytes[])"); continue
+        m, mroot, magents, msigs = dec
+        mmsg = lambda r: encode_typed_data(domain_data=EIP712_DOMAIN, message_types=EIP712_TYPES, message_data={"day": m, "root": r, "agents": magents})
+        kw = wallets_as_of(vs_logs_fn(cb), cb, int(crc["transactionIndex"], 16))
+        rec_m = Account.recover_message(mmsg(mroot), signature=v["signature"]).lower()
+        if rec_m in kw: fails.append(f"carried sig {v['key'][:10]}: under day {m}'s digest it recovers to in-force key {rec_m} (would count)")
+        counted = []
+        for s_ in msigs:
+            try: r_ = Account.recover_message(mmsg(mroot), signature=s_).lower()
+            except Exception: continue
+            if r_ in kw and kw[r_] not in counted: counted.append(kw[r_])
+        ev = [lg for lg in crc["logs"] if lg["address"].lower() == V2 and lg["topics"][0].lower() == DAY_ANCHORED and int(lg["topics"][1], 16) == m]
+        if len(ev) != 1: fails.append(f"carriedTx has {len(ev)} DayAnchored({m}) events"); continue
+        w = [ev[0]["data"][2 + 64 * i: 2 + 64 * (i + 1)] for i in range(len(ev[0]["data"][2:]) // 64)]
+        ew = sorted("0x" + x[-40:] for x in w[4:4 + int(w[3], 16)])
+        if ew != sorted(counted): fails.append(f"day {m} DayAnchored wallets {ew} != in-force recoveries {sorted(counted)}")
+        notes.append(f"carried {v['key'][:10]} -> day {m} block {cb} (+{cb - ab}), recovers to non-validator {rec_m[:10]} there; day {m} wallets {len(ew)}={'match' if ew == sorted(counted) else 'DIFF'} of {len(msigs)} sigs in calldata")
+    return fails, notes
+
 def main():
     d = sys.argv[1]; url = sys.argv[2] if len(sys.argv) > 2 else "https://rpc.mainnet.chain.robinhood.com"
     sel = k(b"rootOf(uint32)")[:4].hex(); allok = True
@@ -149,6 +199,11 @@ def main():
             if sorted(exp) != sorted(x.lower() for x in ewallets):
                 fails.append(f"DayAnchored wallets {sorted(ewallets)} != recovered keys' wallets as of anchor {sorted(exp)} (unmapped keys {unmapped})")
             evtag = (f"inAnchorTx {nflag}/{nval} checked " if nflag else "") + (f"file-only sigs {len(fileonly)} " if fileonly else "") + f"event wallets {len(ewallets)}={'match' if sorted(exp) == sorted(x.lower() for x in ewallets) else 'MISMATCH'}" + (f" reasons: key-not-in-force {rsn['knif']} checked on chain, after-submission {rsn['after']} key-in-force checked / order declared (receivedAt)" if rsn['knif'] or rsn['after'] else "") + (f", {rsn['none']} false flag(s) without a reason" if rsn['none'] else "")
+        if any(v.get("carriedTx") for v in vsigs) and rc:
+            def _vs(b):
+                return validator_set_logs(url, b)
+            cf, cn = check_carried(url, day, n, rc, vsigs, _vs); fails += cf
+            for x in cn: print("   ", x)
         print(f"{day['day']} day#{n} logs {nsig} sigs OK {nsig - sum('ML-DSA' in x for x in fails)} looks {nlook} root {day['root'][:14]} on-chain {'=' if not any('on chain' in x for x in fails) else '!='} anchor-tx {'OK' if hit else 'FAIL'} validators {valok}/{nval} {evtag} -> {'PASS' if not fails else 'FAIL ' + '; '.join(fails)}")
         allok &= not fails
     print("ALL PASS" if allok else "FAILURES ABOVE"); sys.exit(0 if allok else 1)
