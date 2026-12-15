@@ -1,0 +1,7 @@
+N0-control expected=verify ours=verify 
+N1-wrong-blinding expected=fail ours=fail commitment = sha256(JCS(opening.content));
+N2-extra-value-field expected=fail ours=fail commitment = sha256(JCS(opening.content));values hold only profile fields  (extra: note);
+N3-input-digest-mismatch expected=fail ours=fail inputDigest = sha256(toolInputJcs);
+N4-input-not-as-carried expected=fail ours=fail inputDigest = sha256(toolInputJcs);toolInputJcs is canonical JCS;
+N5-tool-name-mismatch expected=fail ours=fail toolNameDigest = sha256(toolName)  (Bash);
+N6-uncommitted-result expected=fail ours=fail carried toolResultJcs has a committed resultDigest  (resultDigest is n;

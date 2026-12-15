@@ -39,6 +39,15 @@ def run(p, prof, quiet=False):
     c("inputDigest = sha256(toolInputJcs)", v["inputDigest"] == hashlib.sha256(o["toolInputJcs"].encode()).hexdigest())
     c("toolInputJcs is canonical JCS", jcs(json.loads(o["toolInputJcs"])).decode() == o["toolInputJcs"])
     c("toolNameDigest = sha256(toolName)", v["toolNameDigest"] == hashlib.sha256(o["toolName"].encode()).hexdigest(), o["toolName"])
+    # 12-15 (Vertice negative vector N6): a value carried in the opening is receipt content only if its digest is committed.
+    known = {"content", "toolName", "toolInputJcs"}
+    if "toolResultJcs" in o:
+        rd = v.get("resultDigest")
+        c("carried toolResultJcs has a committed resultDigest", rd is not None, "resultDigest is null" if rd is None else "")
+        if rd is not None:
+            c("resultDigest = sha256(toolResultJcs)", rd == hashlib.sha256(o["toolResultJcs"].encode()).hexdigest())
+        known.add("toolResultJcs")
+    c("opening carries nothing else", set(o) <= known, ",".join(sorted(set(o) - known)))
     for k in ("sessionDigest", "toolClass", "event", "decision"):
         c(f"values.{k} = record.{k}", v.get(k) == rec.get(k))
     return all(res)
@@ -52,5 +61,6 @@ if __name__ == "__main__":
         mut("tool input changed by one character", lambda q: q["opening"].__setitem__("toolInputJcs", q["opening"]["toolInputJcs"].replace("README", "README2")))
         mut("blinding changed", lambda q: q["opening"]["content"].__setitem__("blinding", "0" * 64))
         mut("tool name swapped", lambda q: q["opening"].__setitem__("toolName", "Bash"))
+        mut("uncommitted result carried", lambda q: q["opening"].__setitem__("toolResultJcs", "{}"))
         mut("decision flipped in the opening", lambda q: q["opening"]["content"]["values"].__setitem__("decision", "deny"))
     sys.exit(0 if ok else 1)

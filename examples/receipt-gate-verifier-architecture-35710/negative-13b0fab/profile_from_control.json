@@ -1,0 +1,1 @@
+{"domain": "vertice.claude-code.tool-use", "issueVersion": "0.2.0", "profile": "claude-code.tool-use", "fields": ["decision", "event", "filesDigest", "inputDigest", "resultDigest", "scheme", "sessionDigest", "toolClass", "toolNameDigest"]}

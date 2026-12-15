@@ -1,0 +1,87 @@
+{
+  "base": {
+    "zip": "receipt-gate-opened-receipt-for-fede-183e81f.zip",
+    "zip_sha256": "70567f933c3dbe1c7142b2e6e4ce857edbfc221e8f97632135b8ea55a38d2ce8",
+    "receipt": 16,
+    "commitment": "sha256:5e68524a0c809bfb75669ecc1cb0ce91be534e7fd078d393d377c2510b98d319"
+  },
+  "cases": [
+    {
+      "id": "N0-control",
+      "description": "the opening exactly as shared",
+      "expected": "verify",
+      "decided_by": "all three rules hold",
+      "proof_sha256": "42b3382c60167a1c4cf8a7988d68f89f5205fb409c8875baf338ad7fb0ef3d43",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "verify",
+        "verify-receipt.html at 13b0fab (fixed)": "verify"
+      }
+    },
+    {
+      "id": "N1-wrong-blinding",
+      "description": "blinding with its last hex digit changed",
+      "expected": "fail",
+      "decided_by": "commitment",
+      "proof_sha256": "04bfb401add7624de5b031bf451e3d07326d16cf022399e4b26fca4a71696a51",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "fail",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    },
+    {
+      "id": "N2-extra-value-field",
+      "description": "values carries one extra member (\"note\") the profile does not list",
+      "expected": "fail",
+      "decided_by": "commitment (a verifier must hash content as carried, not only the profile's fields)",
+      "proof_sha256": "c62bf537166d66f5e3133a85fb2f87f3544745149a0cb153463b359f22182b21",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "fail",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    },
+    {
+      "id": "N3-input-digest-mismatch",
+      "description": "toolInputJcs names another file; values (and so the commitment) unchanged",
+      "expected": "fail",
+      "decided_by": "inputDigest",
+      "proof_sha256": "dc571a2078f2d15a60dc195c7b1ee705de084b95095b8b3430dd80e56dde4cca",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "fail",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    },
+    {
+      "id": "N4-input-not-as-carried",
+      "description": "toolInputJcs is the same JSON re-serialized with a space (\"file_path\": \"...\")",
+      "expected": "fail",
+      "decided_by": "inputDigest (hash the carried bytes; never re-canonicalize)",
+      "proof_sha256": "c56c153a6492bcf8f6b08f2b5c1622ef7768e108918eeed882d6b653bf9538ac",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "fail",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    },
+    {
+      "id": "N5-tool-name-mismatch",
+      "description": "toolName says Bash; toolNameDigest (in the commitment) is of Read",
+      "expected": "fail",
+      "decided_by": "toolNameDigest",
+      "proof_sha256": "339d75aab33af809a68986ebf3fbb36c5f12c2571a040557542d422d035a8cec",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "verify",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    },
+    {
+      "id": "N6-uncommitted-result",
+      "description": "a toolResultJcs is carried although values.resultDigest is null",
+      "expected": "fail",
+      "decided_by": "a carried value with no committed digest is not receipt content",
+      "proof_sha256": "d7720666cca8f94a0be79b9a268dd6ba4db4000d67bf21ac630fcf0b99abf36f",
+      "receipt_gate_verdicts": {
+        "verify-receipt.html at 183e81f (the page in your zip)": "verify",
+        "verify-receipt.html at 13b0fab (fixed)": "fail"
+      }
+    }
+  ]
+}

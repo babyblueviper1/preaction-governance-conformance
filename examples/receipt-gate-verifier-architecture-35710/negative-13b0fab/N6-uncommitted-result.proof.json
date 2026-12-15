@@ -1,0 +1,136 @@
+{
+  "format": "receipt-gate.receipt-proof.v0",
+  "exportedAt": "2026-12-14T19:06:32.669Z",
+  "visibility": "opened by its owner (contains this receipt's content)",
+  "gate": {
+    "gateId": "rg-hook-gate:fa91d6e31306",
+    "keyId": "rg-hook-gate-2026-12-14",
+    "publicKeyHex": "d962544ae5fe692ecb51ea515f2d8fce28ff33d081f2e6ce9bb326f0fd6d80a1",
+    "fingerprint": "sha256:fa91d6e313065a7fe806519cbb53595e69360185ac54980c0582b4ba59d079b6"
+  },
+  "receipt": {
+    "record": {
+      "receiptSchemaVersion": "cc-hook-receipt.v0",
+      "gateId": "rg-hook-gate:fa91d6e31306",
+      "sequence": 16,
+      "previousRecordDigest": "sha256:5c9b5f5c0071cb37f4b4f1017798becc83965f3e32cd2c2d175e74254be5886b",
+      "issuedAt": "2026-12-14T19:06:08.523Z",
+      "kind": "tool-use",
+      "agent": {
+        "provider": "anthropic",
+        "client": "claude-code"
+      },
+      "profile": "claude-code.tool-use",
+      "profileVersion": "0.2.0",
+      "hookRequestDigest": "sha256:e604d610ed017682ff2bb8312db957554d721eb96801c7f912ff42fcf5b4c9e3",
+      "sessionDigest": "f8892ee89511460a827f9cf16d040b04d2cb3bf73760d588ac309738341cb0ef",
+      "userKeyFingerprint": "sha256:1582ed9415b804c7716301eacd9f510d224081e699aa8eb89594a975816c9167",
+      "toolClass": "builtin",
+      "event": "pre",
+      "decision": "allow",
+      "reason": "no rule matched",
+      "commitment": "sha256:5e68524a0c809bfb75669ecc1cb0ce91be534e7fd078d393d377c2510b98d319",
+      "requireBinding": false,
+      "policyDigest": "sha256:00641081ab57db776391e30e8b9437f483f3d5812c89f7153994a4737df6e9c8"
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "keyId": "rg-hook-gate-2026-12-14",
+      "value": "BAyHv6CS2cMFNJ1AeHQkuyUewwtMUvp90TLPiZ4HF5oiQ-OdYkqGSpr_YdcKGJzWMHnXWfeL_xjmKP9PfKKSBw"
+    }
+  },
+  "batchHead": {
+    "record": {
+      "receiptSchemaVersion": "cc-hook-receipt.v0",
+      "gateId": "rg-hook-gate:fa91d6e31306",
+      "sequence": 20,
+      "previousRecordDigest": "sha256:19f41a675994ff2d255e66de9a4fd44138cd253b0089a1327d50cc86219de025",
+      "issuedAt": "2026-12-14T19:06:18.773Z",
+      "kind": "batch-head",
+      "batchId": "batch-000002",
+      "head": {
+        "batchId": "batch-000002",
+        "treeHashProfile": "RFC9162",
+        "treeSize": 9,
+        "root": "sha256:01ffa228edaf88960da983c4e01943822c6db5e5029ddf6739863e0e914951db",
+        "firstSeq": 11,
+        "lastSeq": 19,
+        "previousHeadDigest": "sha256:1847aac90642a1d994bb332368d8797449cc75d25ad218f01dfcc2c17ada04a7"
+      },
+      "headDigest": "sha256:73e81749e4c6845cb484831467bef1a7272e33bec7007de4345904b6f7637fb9",
+      "leafRule": "RFC9162: leaf = SHA-256(0x00 || JCS(record)), node = SHA-256(0x01 || left || right), records in sequence order",
+      "closedBy": "anchor requested",
+      "note": "9 records #11–#19 in one RFC 9162 tree; each has its own inclusion proof"
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "keyId": "rg-hook-gate-2026-12-14",
+      "value": "guT_dyHKL92_JD9dHi3aiHLsZcU8OlfceCgxJL3ROvIrxat4K5x59LGraNH2zfYp_UFSJ_lzw55fetini9vOBA"
+    }
+  },
+  "merkle": {
+    "leafIndex": 5,
+    "treeSize": 9,
+    "inclusionPath": [
+      "a2ceb76b8b3d6f77bea6b283f830ae9f0c8e93bd9acf6b72925498a29df34138",
+      "4944507687289869954e13d477b3ca7e4ae560d0d378e310de61bb9fa01396e0",
+      "4d6cd6b19f91bd2422573e979bf8cc079fc01e5e5507fb2590edc14cfb0f2846",
+      "d17fd7974d9bea58c2d2e193a0b8664b764b63938f49b52953409ed52361378f"
+    ]
+  },
+  "leafRule": "RFC9162: leaf = SHA-256(0x00 || JCS(record)), node = SHA-256(0x01 || left || right), records in sequence order",
+  "rule": "verify: leaf = JCS(receipt.record); index = receipt.sequence - head.firstSeq; size = head.treeSize; the path must reach head.root; head digest = JCS(head); Bitcoin anchor: the .ots commits to SHA-256(JCS(batchHead.record)), the head's record digest (anchors[].stampedDigest), not to headDigest; on-chain anchor: the log holds headDigest",
+  "opening": {
+    "content": {
+      "domain": "vertice.claude-code.tool-use",
+      "schemaVersion": "0.2.0",
+      "blinding": "0d00ee90dfd140173517aa704df7c731d2789098341e2d8aa8dfe6920ca340a0",
+      "values": {
+        "sessionDigest": "f8892ee89511460a827f9cf16d040b04d2cb3bf73760d588ac309738341cb0ef",
+        "toolNameDigest": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca",
+        "toolClass": "builtin",
+        "inputDigest": "c7c3885fc3add0d02dc44ba36277a15e89681063cff638ef220bd482e3a8965d",
+        "resultDigest": null,
+        "filesDigest": null,
+        "event": "pre",
+        "decision": "allow",
+        "scheme": "cc-hook-gate.v0"
+      }
+    },
+    "toolName": "Read",
+    "toolInputJcs": "{\"file_path\":\"/Users/you/my-project/README.md\"}",
+    "toolResultJcs": "{\"content\":\"forged result text, never produced by the tool\"}"
+  },
+  "anchors": [
+    {
+      "method": "opentimestamps",
+      "stampedBytes": "JCS(batchHead.record), the file anchors/head-20.json",
+      "stampedDigest": "sha256:ab0380ab1ad872e33caf0430a38d5d42c6cc1344b51b1ea8a8973f8b3e2a20bc",
+      "stampedNote": "the .ots commits to stampedDigest = SHA-256(JCS(batchHead.record)); this is not batchHead.record.headDigest",
+      "anchorReceipt": {
+        "record": {
+          "receiptSchemaVersion": "cc-hook-receipt.v0",
+          "gateId": "rg-hook-gate:fa91d6e31306",
+          "sequence": 21,
+          "previousRecordDigest": "sha256:ab0380ab1ad872e33caf0430a38d5d42c6cc1344b51b1ea8a8973f8b3e2a20bc",
+          "issuedAt": "2026-12-14T19:06:20.748Z",
+          "kind": "anchor",
+          "method": "opentimestamps",
+          "status": "submitted (Bitcoin confirmation pending)",
+          "chainHeadSeq": 20,
+          "chainHeadDigest": "sha256:ab0380ab1ad872e33caf0430a38d5d42c6cc1344b51b1ea8a8973f8b3e2a20bc",
+          "batchId": "batch-000002",
+          "otsProofDigest": "sha256:0b4ade69da0ebbfd60fcc21b359cd9eec3fd49cd149171a756bf9306daca3bda",
+          "verifyWith": "ots verify head-20.json.ots (the file is batch head batch-000002's JCS bytes)"
+        },
+        "signature": {
+          "alg": "Ed25519",
+          "keyId": "rg-hook-gate-2026-12-14",
+          "value": "0e_rN0W-_PwISt2s-6efZrt8ovaMuEWpCzNEvUF9XQ7hGw9uxK2dCZLukrAdmCLpXXb9dJ5d8nzDk94Lhtl3Dw"
+        }
+      },
+      "otsProof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIqwOAqxrYcuM8rwQwo41dQsbME0S1Gx6oqJc/iz4qILzwECYct2FgfFUzFpM/+QAzYrUI//AQBOEHYIOV9c4T6JQFRoj8KQjxILD5junEieThipLQUTB8cWcsq1PZIWWlNR2iuR0pkpzjCPAg5cy3HmnONEPLhMYrydSgV1YIkKYOaHtoclpzyXQOM50I8CC6URZG7ksL5jutzwnQCBjYym0lIWNG5+Hk0UD37mn1tAjxBGsgPivwCAvKezOL521CAIPf4w0u+QyOKShodHRwczovL2Zpbm5leS5jYWxlbmRhci5ldGVybml0eXdhbGwuY29t//AIg8PBiq85x3AI8BA06TRRqUpemDdJ3yu9WNLdCPAg+ew6g87FHZ+WLYWQs6QvmmURXNXyARwWuMinXXW7vVII8SA0wnVD+l//E4UblONBdiiHeGwVUZo5/2y0ZoXsfVipagjwICP7/yc3izy0xipvlvrGQb5n5l8ay9gqEXizjgszva78CPEEayA+LPAIUUaWfL2RFRcAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wCLSyDgRyTd08CPAgAKxfTTjVXZ8+Qajf9wBwbhUPmHOL61kQEKijmmA2EqwI8BDbDi1qmwDh38iY0jfGaSgMCPEgFAkUfZRv7J977LcMneKdVi1YMF2fuDtCEq9z5XvuKQsI8CDJxVv0drR32nQ3T8O0tG7951h7eEj0Dg2gQPlW/8UUzgjwIHDTCjgnXTSyCjbeu9r7VdT8w/mSicDoSFMghsKkH4cJCPEEayA+LPAIbwD0TwZl03QAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmfwEP0JLUEDnsQhFvBKwUF7miQI8CBJUJB5tl/kxy/7mU5sMmXcmgvXn98HL9iiPGNHHYCy2gjwIOxq3A+m9hM7/zw2a6wsvBVPS62B1IbwRhbmER1NJWW2CPEEayA+LPAIvWBzZHpxw/gAg9/jDS75DI4jImh0dHBzOi8vYnRjLmNhbGVuZGFyLmNhdGFsbGF4eS5jb20="
+    }
+  ],
+  "anchorsNote": "Bitcoin (OpenTimestamps) and on-chain anchors of this receipt's batch head, when anchoring is on; none means the head is signed by the gate but not stamped yet"
+}

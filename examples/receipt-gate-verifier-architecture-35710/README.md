@@ -138,3 +138,15 @@ profile's fields, inputDigest and toolNameDigest recomputed from the opening, op
 
 This closes round 2's UNDERSPECIFIED: the commitment can be opened and checked when the owner shares the opening. A public
 proof still carries no opening, by design (the blinding stays with the owner). Not checked here: the OTS anchor of head 20.
+
+## Negative openings (Vertice 13b0fab, 2026-12-15)
+
+Seven cases Vertice built from opened receipt #16, each changing only the unsigned opening (zip sha256
+`8a277fa0385cebff62fe44c8fa00d47222e081cea4749ae2c1c8ac04e374a194`). Expected verdicts are theirs, written from the rule.
+`negative-13b0fab/` holds the proofs, their `cases.json`, and `profile_from_control.json` (domain, version, profile and field list
+read from the N0 control, whose values passed "values cover / hold only profile fields" against the real profile on 12-14).
+
+Result (`runs/negative-openings-13b0fab.txt`): our check_opening.py agrees on 7 of 7. Before this commit it agreed on 6: like Vertice's
+verifier at 183e81f, it never looked at a carried `toolResultJcs`, so N6 (a result carried with `resultDigest: null`) passed. Fixed:
+a carried result needs a committed `resultDigest` equal to its hash, and the opening may carry nothing else.
+Rerun: `for f in negative-13b0fab/N*.proof.json; do python3 -I check_opening.py $f negative-13b0fab/profile_from_control.json; done`
