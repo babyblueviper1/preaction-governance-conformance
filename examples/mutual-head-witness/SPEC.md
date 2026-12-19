@@ -52,7 +52,7 @@ On every day in the window, each log's head was signed by its own key and record
 - Anything before the first hold. The first hold of B is the anchor B3 recomputes from; nothing checks the anchor itself.
 - Anything after the last hold: C1 judges the days from the first hold to the last, not the days after.
 - That a relay kept every event. A relay can drop an event; it then cannot be retaken, and the input reads MISSING on retake.
-- A past head document of B as B served it. B's head bytes change with every entry, so a body inside a past hold is checked against B's chain (B2, B3), not refetched. If B serves the head for any n at a fixed address with fixed bytes, later holds can be retaken directly.
+- A past head document of B byte for byte as B served it. B's /ledger/head bytes change with every entry. Since 2026-12-18 B also serves a compact head for each n at a fixed address (`peers.json` B.sources.head_fixed); `retake_data.py` refetches it for every hold and checks that each field it carries (n, head, prev_entry_sha256, entry_sha256, root, chain, schema) equals the body in A's hold. The 13 holds of this window predate the fixed address and hold the longer /ledger/head document, so they agree field for field, not byte for byte; holds A takes from the fixed address can be retaken byte for byte.
 - Anything about a declaration before it was made. A declaration is visible only from the time it is signed (see below).
 
 ## Declared collision in the first window

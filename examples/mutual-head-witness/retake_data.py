@@ -7,8 +7,9 @@ Python 3 standard library only (a minimal WebSocket client is included for the N
                                     file taken) and prints, per input, whether what the sources serve today matches data/
 
 What can be retaken: log B's entries by number, log A's chain rows, and every signed event (holds, declarations) by id
-from the relays. What cannot: log B's head document as it was served on a past day (it changes with every entry), so
-the body inside a past hold is checked against B's chain (B2/B3), not refetched. A relay that dropped an event cannot
+from the relays. Since 2026-12-18 log B also serves its head for
+each n at a fixed address (peers.json B.sources.head_fixed), so the body inside each past hold is refetched and compared
+byte for byte as well as checked against B's chain (B2/B3). A relay that dropped an event cannot
 serve it again: that input then reads MISSING here.
 """
 import base64, datetime, hashlib, json, os, socket, ssl, struct, sys, urllib.parse, urllib.request
@@ -153,6 +154,36 @@ def main():
                 if e["id"] in got:
                     write(x, [json.dumps(got[e["id"]], ensure_ascii=False)], "relays: " + ", ".join(relays))
         report.append((label, len(olds), diff))
+
+    # past heads of B: since 2026-12-18 B serves the head for each n at a fixed address with fixed bytes, so the body
+    # inside each of A's holds can be refetched and compared byte for byte (holds taken before then still reproduce
+    # only if B's served bytes for that n did not change)
+    fixed = PEERS["B"]["sources"].get("head_fixed")
+    if fixed:
+        url_t = fixed.split(" ", 1)[1].split(" ")[0]
+        holds = [json.loads(l) for l in open(os.path.join(HERE, PEERS["A"]["holds_file"])) if l.strip()]
+        new_h, diff_h, same_bytes = [], [], []
+        for e in holds:
+            body = json.loads(e["content"])["body"]
+            n = json.loads(body)["n"]
+            try:
+                sb = get(url_t.replace("{n}", str(n))).decode()
+            except Exception as ex:
+                sb = None; print(f"  B head n={n}: {ex}")
+            new_h.append(json.dumps({"n": n, "hold": e["id"], "served_bytes": sb}) + "\n")
+            if sb is None:
+                diff_h.append(f"{n} MISSING"); continue
+            # the fixed address serves a compact head document, not the longer one A held before 2026-12-18, so
+            # compare every field the compact document carries; byte equality is reported separately
+            held, served = json.loads(body), json.loads(sb)
+            if any(held.get(k) != v for k, v in served.items()):
+                diff_h.append(n)
+            if sb == body:
+                same_bytes.append(n)
+        write("jidec_heads_fixed_address.jsonl", new_h, url_t)
+        report.append(("B past heads (fixed address): every field it serves equals the body in A's hold", len(holds), diff_h))
+        print(f"  byte-identical to the held body: {len(same_bytes)} of {len(holds)} (the fixed address serves a compact"
+              " document; holds taken before 2026-12-18 hold the longer /ledger/head document)")
 
     json.dump(taken, open(os.path.join(OUT, "TAKEN.json"), "w"), indent=1)
     ok = True

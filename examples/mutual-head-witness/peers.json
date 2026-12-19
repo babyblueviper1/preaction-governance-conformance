@@ -10,7 +10,9 @@
   "chain_recipe": "head_hash = sha256(content_hash + '|' + prev_head_hash), hex",
   "chain_file": "data/invinoveritas_chain_281_561.jsonl",
   "holds_file": "data/invinoveritas_holds_of_jidec.jsonl",
-  "declaration_files": ["data/log_a_declaration_checkpoint_448.event.json"],
+  "declaration_files": [
+   "data/log_a_declaration_checkpoint_448.event.json"
+  ],
   "declaration_recipe": "a kind-1 event signed by A's key whose content is {record, record_sha256}; record.collisions[].entry lists declared entry-number collisions; sha256(canonical(record)) must equal record_sha256 (canonical = sorted keys, no spaces, ASCII, as spelled out in log B's chain_recipe), the event's sha256 tag, and A's chained content_hash for the entry the event names",
   "sources": {
    "chain": "GET https://api.babyblueviper.com/ledger (the chain block of each entry)",
@@ -25,7 +27,8 @@
   "entries_file": "data/jidec_entries_400_505.jsonl",
   "sources": {
    "entries": "GET https://ledger.horizonshield.dev/ledger/{n}?format=json, the exact response bytes",
-   "head": "GET https://ledger.horizonshield.dev/ledger/head (changes with every entry: cannot be retaken later)"
+   "head": "GET https://ledger.horizonshield.dev/ledger/head (changes with every entry: cannot be retaken later)",
+   "head_fixed": "GET https://ledger.horizonshield.dev/ledger/head/{n} (fixed bytes per n, served since 2026-12-18)"
   }
  }
 }
