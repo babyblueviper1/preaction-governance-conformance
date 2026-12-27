@@ -11,7 +11,7 @@ pure Python (stdlib hashlib only). A verifier that shipped a sketchy crypto depe
 self-defeating — here there is nothing to trust but ~120 lines you can read, and the only input that
 matters is a PUBLIC key (no secret ships, by design).
 
-Verdicts are byte-identical to the live endpoint https://api.babyblueviper.com/verify-proof.
+The live endpoint https://api.babyblueviper.com/verify-proof runs these checks and a few more (field registry, freshness, companion signature).
 
 Usage:
     python verify_proof.py path/to/proof.json      # or '-' / stdin
@@ -103,17 +103,33 @@ def schnorr_verify(msg32: bytes, pubkey32: bytes, sig64: bytes) -> bool:
 # ── NIP-01 event id + invinoveritas proof verification ───────────────────────────────────────────────
 def nostr_event_id(event: dict) -> str:
     """Recompute the canonical NIP-01 event id from the signed fields."""
-    serial = json.dumps(
-        [0, str(event["pubkey"]).lower(), int(event["created_at"]), int(event["kind"]),
-         event.get("tags", []) or [], str(event["content"])],
-        separators=(",", ":"), ensure_ascii=False,
-    )
+    # STRICT NIP-01 (2026-09-21, pipavlo82 on trustless-ai/recompute-kit#48): hash EXACTLY the supplied typed/cased values.
+    # No str()/int()/.lower() normalization: a string created_at/kind or an uppercase pubkey is not the object that was
+    # signed, so it must not verify as if it were. Raises ValueError (verify_proof reports "malformed event").
+    pk, created, kind, tags, content = event["pubkey"], event["created_at"], event["kind"], event.get("tags", []), event["content"]
+    if not (isinstance(pk, str) and len(pk) == 64 and all(c in "0123456789abcdef" for c in pk)):
+        raise ValueError("pubkey must be 64 lowercase hex characters")
+    if type(created) is not int or type(kind) is not int:
+        raise ValueError("created_at and kind must be JSON integers")
+    if not isinstance(tags, list) or not isinstance(content, str):
+        raise ValueError("tags must be a list and content a string")
+    serial = json.dumps([0, pk, created, kind, tags, content], separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(serial.encode("utf-8")).hexdigest()
+
+
+def decision_ref_ok(body: dict) -> bool:
+    """decision_ref == sha256(JCS({field: value})) over the fields the signed content lists."""
+    fields = body.get("decision_ref_preimage_fields")
+    if not isinstance(fields, list) or not fields or not all(isinstance(f, str) for f in fields):
+        return False
+    raw = json.dumps({f: body.get(f) for f in fields}, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(raw.encode("utf-8")).hexdigest() == body["decision_ref"]
 
 
 def verify_proof(event: dict, expect_pubkey: str = PUBLISHED_PUBKEY) -> dict:
     """Trustlessly verify an invinoveritas proof event. Returns {valid, checks{...}, ...}; never raises.
-    `valid` is True only if all four checks hold — same logic as the live /verify-proof endpoint."""
+    `valid` is True only if every check in `checks` holds. The live endpoint also checks the field list against our registry,
+    freshness and any companion signature, so it can refuse a proof this accepts."""
     pin = (expect_pubkey or "").strip().lower()
     checks = {"id_integrity": False, "signature_valid": False,
               "issued_by_invinoveritas": False, "is_proof_event": False}
@@ -152,8 +168,13 @@ def verify_proof(event: dict, expect_pubkey: str = PUBLISHED_PUBKEY) -> dict:
             schema = json.loads(str(event["content"])).get("schema", "")
         except Exception:
             schema = ""
-        checks["is_proof_event"] = (int(event["kind"]) == PROOF_KIND
+        checks["is_proof_event"] = (type(event["kind"]) is int and event["kind"] == PROOF_KIND
                                     and isinstance(schema, str) and schema.startswith(SCHEMA_PREFIX))
+        # 5. decision_ref, when the proof states one, rebuilt from the signed content (absent fields count as null). Added in
+        # 0.4.3: before that a stated decision_ref was returned without being recomputed.
+        body = json.loads(event["content"]) if checks["is_proof_event"] else {}
+        if body.get("decision_ref") is not None and "decision_ref_preimage_fields" in body:
+            checks["decision_ref_recomputes"] = decision_ref_ok(body)
     except Exception as exc:
         out["error"] = f"malformed event: {type(exc).__name__}: {exc}"
         return out
