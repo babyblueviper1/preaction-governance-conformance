@@ -31,13 +31,14 @@ A Submitted job, `settleBy` = 105, an `ALLOW` accepted at 95 that expires at 102
 | 101 | succeeds at 101 | provider paid |
 | 103 | refused at 103, `VerdictExpired` | client refunded at 105 |
 
-Getting the deadline back does not renew the permission.
+Getting the deadline back does not renew the permission. In both tests the clock is at the recovery time before the getter answers again.
 
 ## Results
 
 - 174 of 174 pass: the 60, the 32 and these 82. With the 8 later tests of the current [`settleby.patch`](../settleby.patch), 182 of 182.
 - The 60 and the 32 also pass with every job on the `9c6e8dd` contracts, with the same recorded observations and signed inputs.
-- With the one-line change undone, 13 of the 82 fail: every `reject` in the last two rows that the old rule lets through.
+- With `ba3ec88`'s rejection rule restored in both `9c6e8dd` contracts, 16 of the 82 fail: every `reject` from 100 to 107 in the last two rows.
+  An earlier version of this page said 13. That run gave the local variant one deadline of 105 for both statuses, so its rejections at 105, 106 and 107 still failed as expected. ThoughtProof found the difference.
 
 Local tests on synthetic timestamps. #2439 is an open proposal, and the contracts with a later deadline are test variants, not part of it.
 

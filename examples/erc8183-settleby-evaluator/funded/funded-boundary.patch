@@ -674,7 +674,7 @@ diff -ruN -x out -x cache a/test/Composition.t.sol b/test/Composition.t.sol
          bytes32 digest=gate.digest(v);
          (uint8 parity,bytes32 r,bytes32 s)=vm.sign(TEST_ONLY,digest);
          gate.accept(v,parity,r,s);
-@@ -536,4 +541,280 @@
+@@ -536,4 +541,282 @@
          failRead(true);
          step(107,3,bytes4(0),5);
      }
@@ -940,6 +940,7 @@ diff -ruN -x out -x cache a/test/Composition.t.sol b/test/Composition.t.sol
 +        head=true; secondExpiry=102;
 +        failRead(true);
 +        step(100,1,Gate.GateClosed.selector,2);
++        at(103);
 +        vm.clearMockedCalls();
 +        require(GraceCommerce(address(c)).settleBy(1)==OFFSET+105);
 +        step(103,1,Gate.VerdictExpired.selector,2);
@@ -951,6 +952,7 @@ diff -ruN -x out -x cache a/test/Composition.t.sol b/test/Composition.t.sol
 +        head=true; secondExpiry=102;
 +        failRead(true);
 +        step(100,1,Gate.GateClosed.selector,2);
++        at(101);
 +        vm.clearMockedCalls();
 +        step(101,1,bytes4(0),3);
 +    }
