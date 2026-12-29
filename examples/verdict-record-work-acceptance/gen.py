@@ -32,14 +32,27 @@ def write(name, b):
         f.write(b)
 
 
+# Section 2.2 of -06: what the issuer of these verdict records did not check in reaching the result.
+NOT_CHECKED = [
+    {"field": "evidence[0].receipt.results", "cause": "not_assessed",
+     "reason": "Each per-criterion result is taken as the cited record's checker states it. The delivered file was not "
+               "judged again against the criteria."},
+    {"field": "evidence[0].receipt.issued_utc", "cause": "not_assessed",
+     "reason": "The time is the cited record's own statement. The RFC 3161 token published beside that record was not "
+               "checked."},
+    {"field": "evidence[0].receipt.human_review", "cause": "not_assessed",
+     "reason": "The cited record states that no human review was performed, and none was done here."},
+]
+
+
 def verdict_record(key, item_sha, result, claim):
     return canonical({
-        "act_time": "2026-11-17T22:00:00.000000Z",
+        "act_time": "2026-12-29T12:00:00.000000Z",
         "actor": {"id": "acceptance-rerun", "model": "none", "model_version": "0", "type": "system"},
         "body": {"claim": {"text": claim}},
         "check": {"inputs": {"results": {"evidence": 0, "pointer": "/receipt/results"}}, "result": result, "rule": RULE},
         "evidence": [{"format": FORMAT, "sha256": item_sha}],
-        "key": key, "kind": "check-run", "supersedes": None, "v": "verdict-record/1", "version": 1,
+        "key": key, "kind": "check-run", "not_checked": NOT_CHECKED, "supersedes": None, "v": "verdict-record/2", "version": 1,
         "writer": "relying-party.example"})
 
 
@@ -76,11 +89,11 @@ def main():
     ]
     table = []
     for name, isha, result, item_file, keys_file, why in cases:
-        b = verdict_record("wa-" + rid[:16] + "-" + name, isha, result, claim)
+        b = verdict_record("wa2-" + rid[:16] + "-" + name, isha, result, claim)
         write(name + ".verdict-record.json", b)
         table.append({"case": name, "verdict_record": name + ".verdict-record.json", "record_sha256": sha(b),
                       "evidence_item": item_file, "trust_anchors": keys_file, "what": why})
-    write("cases.json", (json.dumps({"upper_time_bound": "2026-11-17T23:00:00.000000Z", "policy": "policy.json",
+    write("cases.json", (json.dumps({"upper_time_bound": "2026-12-29T13:00:00.000000Z", "policy": "policy.json",
                                      "cases": table}, indent=1) + "\n").encode())
     print("receipt_sha256", rid, "| item", sha(item), "| tampered", sha(bad_b))
 

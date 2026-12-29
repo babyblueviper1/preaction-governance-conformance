@@ -5,6 +5,9 @@ This example states an evidence format and a rule so that a verdict record of
 work-acceptance record as its evidence. A checker of the draft can then verify the record and re-derive its verdict
 without trusting the record's issuer or the verdict record's writer.
 
+The verdict records follow -06 (`verdict-record/2`). The -03 form of the same four cases (`verdict-record/1`) stays at
+commit [`076e405`](https://github.com/babyblueviper1/preaction-governance-conformance/tree/076e40579aa6fa41899d552360ab771384e57a1e/examples/verdict-record-work-acceptance).
+
 The evidence is a real record: receipt `e62b99634b1660262f3cb45ff6f07c9cc81aa63e6e8251682f4c4864fa7c5eb5`, issued
 2026-11-17 for [holistis/agent-receipt-verify#103](https://github.com/holistis/agent-receipt-verify/issues/103). It judged a
 mainnet x402 purchase against criteria committed before the payment, and the producer later co-signed it. holistis keeps
@@ -58,9 +61,12 @@ This is Trilatic's acceptance rule, as ruled on
 ## The cases
 
 Each case uses the same policy, `policy.json`: format the one above, `citation_depth` 1. Each also uses the same upper
-time bound, `2026-11-17T23:00:00.000000Z`.
+time bound, `2026-12-29T13:00:00.000000Z`.
 
-| case | evidence | trust anchors | reference checker (-03) |
+Each record's `not_checked` names three things: the per-criterion results were taken as stated and not judged again, the
+RFC 3161 token beside the cited record was not checked, and no human review was performed.
+
+| case | evidence | trust anchors | reference checker (-06) |
 |---|---|---|---|
 | `p1-pass` | `record.json` | `checker-keys.json` | released: PASS, PASS, PASS |
 | `n1-stated-fail` | `record.json` | `checker-keys.json` | refused: step 3 FAILs (the rule gives `pass`, the record states `fail`) |

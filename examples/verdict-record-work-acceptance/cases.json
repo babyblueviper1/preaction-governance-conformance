@@ -1,11 +1,11 @@
 {
- "upper_time_bound": "2026-11-17T23:00:00.000000Z",
+ "upper_time_bound": "2026-12-29T13:00:00.000000Z",
  "policy": "policy.json",
  "cases": [
   {
    "case": "p1-pass",
    "verdict_record": "p1-pass.verdict-record.json",
-   "record_sha256": "64d39b76738c8483a85af326019a37efe0d3ba4fa2340aa4faa79fc817f6489e",
+   "record_sha256": "fc983f0266df6470042c34c7e34ac26779736e70bfe93dbd165b3dd336191529",
    "evidence_item": "record.json",
    "trust_anchors": "checker-keys.json",
    "what": "the record verifies under the held key and its results give pass, as stated"
@@ -13,7 +13,7 @@
   {
    "case": "n1-stated-fail",
    "verdict_record": "n1-stated-fail.verdict-record.json",
-   "record_sha256": "7298c251fc0b19ec0e2c4cbf573fe5c9ee9501497f6417e42e50121f840dbe0d",
+   "record_sha256": "5fe13692554f15df0528332656a5f129ddbb8a5eca4df7ff0fd34b970c224e93",
    "evidence_item": "record.json",
    "trust_anchors": "checker-keys.json",
    "what": "the verdict record states fail; re-running the rule on the cited results gives pass"
@@ -21,7 +21,7 @@
   {
    "case": "n2-tampered-item",
    "verdict_record": "n2-tampered-item.verdict-record.json",
-   "record_sha256": "88df2ae70411465c1c4a60518998e18d1206de94c055ddddcb8392d15c696f7d",
+   "record_sha256": "319c308909562962ee4efd561d8b3e40ad69e8701bd9a6fe627b5add9c6626f3",
    "evidence_item": "record-tampered.json",
    "trust_anchors": "checker-keys.json",
    "what": "a result was changed after signing: the item no longer meets the format's rules"
@@ -29,7 +29,7 @@
   {
    "case": "n3-key-not-held",
    "verdict_record": "n3-key-not-held.verdict-record.json",
-   "record_sha256": "4917fc9a19bc7a8cfb6cd6433b3190d8d1c4f3300f25eceb8dbd489a4d6eab01",
+   "record_sha256": "383403a8f0f8ca35d900fcaac400cbbf1cfceaf11d29fcd9cb371ba6951e7917",
    "evidence_item": "record.json",
    "trust_anchors": "checker-keys-empty.json",
    "what": "the checker holds no key for the record's key_id"
