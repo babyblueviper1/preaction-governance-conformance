@@ -35,7 +35,7 @@ Getting the deadline back does not renew the permission.
 
 ## Results
 
-- 174 of 174 pass: the 60, the 32 and these 82.
+- 174 of 174 pass: the 60, the 32 and these 82. With the 8 later tests of the current [`settleby.patch`](../settleby.patch), 182 of 182.
 - The 60 and the 32 also pass with every job on the `9c6e8dd` contracts, with the same recorded observations and signed inputs.
 - With the one-line change undone, 13 of the 82 fail: every `reject` in the last two rows that the old rule lets through.
 

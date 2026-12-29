@@ -1,13 +1,16 @@
---- a/src/TimingGate.sol
-+++ b/src/TimingGate.sol
-@@ -81,10 +81,15 @@
+diff -ruN -x out -x cache a/src/TimingGate.sol b/src/TimingGate.sol
+--- a/src/TimingGate.sol	2026-12-29 16:31:20.240336450 +0000
++++ b/src/TimingGate.sol	2026-12-29 16:31:20.245336463 +0000
+@@ -81,10 +81,17 @@
          verdict=v.verdict; acceptedDigest=h;
          emit Accepted(revision,verdict,acceptedAt,expiresAt,h);
      }
-+    // settleBy where the core exposes one, else the job expiry
++    // settleBy where the core exposes one, else the job expiry. settleBy is never earlier than the
++    // expiry, so an earlier answer (0, for example) counts as no answer.
 +    function cutoff(uint256 expiry) internal view returns(uint256) {
 +        (bool ok,bytes memory r)=address(core).staticcall(abi.encodeWithSignature("settleBy(uint256)",id));
-+        return ok && r.length==32 ? abi.decode(r,(uint256)) : expiry;
++        uint256 answer=ok && r.length==32 ? abi.decode(r,(uint256)) : 0;
++        return answer>expiry ? answer : expiry;
 +    }
      function settle(bool pay) external {
          if (msg.sender!=actor) revert Actor();
@@ -17,13 +20,62 @@
          if (verdict!=(pay ? 1 : 2)) revert Direction();
          if (pay && block.timestamp>=expiresAt) revert VerdictExpired();
          if (pay && block.timestamp<uint256(acceptedAt)+window) revert Wait();
---- a/test/Composition.t.sol
-+++ b/test/Composition.t.sol
-@@ -138,491 +138,244 @@
+diff -ruN -x out -x cache a/test/Composition.t.sol b/test/Composition.t.sol
+--- a/test/Composition.t.sol	2026-12-29 16:31:20.240336450 +0000
++++ b/test/Composition.t.sol	2026-12-29 16:31:20.245336463 +0000
+@@ -19,6 +19,10 @@
+     function getRecordedLogs() external returns(Log[] memory);
+ }
+ 
++interface IMockCall {
++    function mockCall(address,bytes calldata,bytes calldata) external;
++}
++
+ contract Units is ERC20 {
+     constructor(address client) ERC20("Fixture Units","TEST") { _mint(client,100); }
+ }
+@@ -138,491 +142,281 @@
          emit log_named_bytes("CODES",abi.encode(Gate.GateClosed.selector,Gate.Wait.selector,Gate.VerdictExpired.selector,
              Core.WrongStatus.selector,StopCompletion.HookRefused.selector,Gate.CoreState.selector));
      }
 -    function test_M_REF_STRICT_complete_99() public {
++    // The reference core has no getter. Here its settleBy call answers with a time before expiredAt.
++    function earlyAnswer(uint256 answer,bool pay) private {
++        setupVerdicts(false,true,pay,94,false);
++        IMockCall(address(vm)).mockCall(address(c),abi.encodeWithSignature("settleBy(uint256)",uint256(1)),abi.encode(answer));
++    }
++    function test_E_zero_complete_99() public {
++        earlyAnswer(0,true);
++        step(99,1,bytes4(0),3);
++    }
++    function test_E_zero_reject_99() public {
++        earlyAnswer(0,false);
++        step(99,2,bytes4(0),4);
++    }
++    function test_E_zero_complete_100() public {
++        earlyAnswer(0,true);
++        step(100,1,Gate.GateClosed.selector,2);
++    }
++    function test_E_zero_refund_100() public {
++        earlyAnswer(0,true);
++        step(100,3,bytes4(0),5);
++    }
++    function test_E_early_complete_99() public {
++        earlyAnswer(OFFSET+90,true);
++        step(99,1,bytes4(0),3);
++    }
++    function test_E_early_reject_99() public {
++        earlyAnswer(OFFSET+90,false);
++        step(99,2,bytes4(0),4);
++    }
++    function test_E_early_complete_100() public {
++        earlyAnswer(OFFSET+90,true);
++        step(100,1,Gate.GateClosed.selector,2);
++    }
++    function test_E_early_refund_100() public {
++        earlyAnswer(OFFSET+90,true);
++        step(100,3,bytes4(0),5);
++    }
 +    function test_A_REF_complete_98() public {
 +        setupVerdicts(false,true,true,95,false);
 +        step(98,1,Gate.Wait.selector,2);
@@ -579,8 +631,7 @@
 -        step(105,1,Gate.GateClosed.selector,2);
 -        step(105,3,bytes4(0),5);
 -        step(106,1,Gate.CoreState.selector,5);
-+        step(107,1,Gate.GateClosed.selector,2);
-     }
+-    }
 -    function test_HOOK_G5() public {
 -        setupVerdicts(true,false,true,95,true);
 -        step(100,1,StopCompletion.HookRefused.selector,2);
@@ -588,7 +639,8 @@
 -        step(104,1,StopCompletion.HookRefused.selector,2);
 -        step(104,3,Core.WrongStatus.selector,2);
 -        step(105,3,bytes4(0),5);
--    }
++        step(107,1,Gate.GateClosed.selector,2);
+     }
 -    function test_LATE_G5() public {
 -        init(true,true,false);
 -        step(100,4,Core.WrongStatus.selector,1);
