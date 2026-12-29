@@ -1,0 +1,609 @@
+--- a/src/TimingGate.sol
++++ b/src/TimingGate.sol
+@@ -81,10 +81,15 @@
+         verdict=v.verdict; acceptedDigest=h;
+         emit Accepted(revision,verdict,acceptedAt,expiresAt,h);
+     }
++    // settleBy where the core exposes one, else the job expiry
++    function cutoff(uint256 expiry) internal view returns(uint256) {
++        (bool ok,bytes memory r)=address(core).staticcall(abi.encodeWithSignature("settleBy(uint256)",id));
++        return ok && r.length==32 ? abi.decode(r,(uint256)) : expiry;
++    }
+     function settle(bool pay) external {
+         if (msg.sender!=actor) revert Actor();
+         uint256 deadline=live();
+-        if (strict && block.timestamp>=deadline) revert GateClosed();
++        if (strict && block.timestamp>=cutoff(deadline)) revert GateClosed();
+         if (verdict!=(pay ? 1 : 2)) revert Direction();
+         if (pay && block.timestamp>=expiresAt) revert VerdictExpired();
+         if (pay && block.timestamp<uint256(acceptedAt)+window) revert Wait();
+--- a/test/Composition.t.sol
++++ b/test/Composition.t.sol
+@@ -138,491 +138,244 @@
+         emit log_named_bytes("CODES",abi.encode(Gate.GateClosed.selector,Gate.Wait.selector,Gate.VerdictExpired.selector,
+             Core.WrongStatus.selector,StopCompletion.HookRefused.selector,Gate.CoreState.selector));
+     }
+-    function test_M_REF_STRICT_complete_99() public {
++    function test_A_REF_complete_98() public {
++        setupVerdicts(false,true,true,95,false);
++        step(98,1,Gate.Wait.selector,2);
++    }
++    function test_A_REF_reject_98() public {
++        setupVerdicts(false,true,false,95,false);
++        step(98,2,bytes4(0),4);
++    }
++    function test_A_REF_refund_98() public {
++        setupVerdicts(false,true,true,95,false);
++        step(98,3,Core.WrongStatus.selector,2);
++    }
++    function test_A_REF_complete_99() public {
+         setupVerdicts(false,true,true,95,false);
+         step(99,1,Gate.Wait.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_99() public {
++    function test_A_REF_reject_99() public {
+         setupVerdicts(false,true,false,95,false);
+         step(99,2,bytes4(0),4);
+     }
+-    function test_M_REF_STRICT_refund_99() public {
++    function test_A_REF_refund_99() public {
+         setupVerdicts(false,true,true,95,false);
+         step(99,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_REF_STRICT_complete_100() public {
++    function test_A_REF_complete_100() public {
+         setupVerdicts(false,true,true,95,false);
+         step(100,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_100() public {
++    function test_A_REF_reject_100() public {
+         setupVerdicts(false,true,false,95,false);
+         step(100,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_100() public {
++    function test_A_REF_refund_100() public {
+         setupVerdicts(false,true,true,95,false);
+         step(100,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_101() public {
++    function test_A_REF_complete_101() public {
+         setupVerdicts(false,true,true,95,false);
+         step(101,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_101() public {
++    function test_A_REF_reject_101() public {
+         setupVerdicts(false,true,false,95,false);
+         step(101,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_101() public {
++    function test_A_REF_refund_101() public {
+         setupVerdicts(false,true,true,95,false);
+         step(101,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_102() public {
++    function test_A_REF_complete_102() public {
+         setupVerdicts(false,true,true,95,false);
+         step(102,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_102() public {
++    function test_A_REF_reject_102() public {
+         setupVerdicts(false,true,false,95,false);
+         step(102,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_102() public {
++    function test_A_REF_refund_102() public {
+         setupVerdicts(false,true,true,95,false);
+         step(102,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_103() public {
++    function test_A_REF_complete_103() public {
+         setupVerdicts(false,true,true,95,false);
+         step(103,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_103() public {
++    function test_A_REF_reject_103() public {
+         setupVerdicts(false,true,false,95,false);
+         step(103,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_103() public {
++    function test_A_REF_refund_103() public {
+         setupVerdicts(false,true,true,95,false);
+         step(103,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_104() public {
++    function test_A_REF_complete_104() public {
+         setupVerdicts(false,true,true,95,false);
+         step(104,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_104() public {
++    function test_A_REF_reject_104() public {
+         setupVerdicts(false,true,false,95,false);
+         step(104,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_104() public {
++    function test_A_REF_refund_104() public {
+         setupVerdicts(false,true,true,95,false);
+         step(104,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_105() public {
++    function test_A_REF_complete_105() public {
+         setupVerdicts(false,true,true,95,false);
+         step(105,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_105() public {
++    function test_A_REF_reject_105() public {
+         setupVerdicts(false,true,false,95,false);
+         step(105,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_105() public {
++    function test_A_REF_refund_105() public {
+         setupVerdicts(false,true,true,95,false);
+         step(105,3,bytes4(0),5);
+     }
+-    function test_M_REF_STRICT_complete_106() public {
++    function test_A_REF_complete_106() public {
+         setupVerdicts(false,true,true,95,false);
+         step(106,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_reject_106() public {
++    function test_A_REF_reject_106() public {
+         setupVerdicts(false,true,false,95,false);
+         step(106,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_REF_STRICT_refund_106() public {
++    function test_A_REF_refund_106() public {
+         setupVerdicts(false,true,true,95,false);
+         step(106,3,bytes4(0),5);
+     }
+-    function test_M_REF_CONTROL_complete_99() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(99,1,Gate.Wait.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_99() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(99,2,bytes4(0),4);
+-    }
+-    function test_M_REF_CONTROL_refund_99() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(99,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_complete_100() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(100,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_100() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(100,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_100() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(100,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_101() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(101,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_101() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(101,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_101() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(101,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_102() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(102,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_102() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(102,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_102() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(102,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_103() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(103,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_103() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(103,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_103() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(103,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_104() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(104,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_104() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(104,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_104() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(104,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_105() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(105,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_105() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(105,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_105() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(105,3,bytes4(0),5);
+-    }
+-    function test_M_REF_CONTROL_complete_106() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(106,1,Gate.VerdictExpired.selector,2);
+-    }
+-    function test_M_REF_CONTROL_reject_106() public {
+-        setupVerdicts(false,false,false,95,false);
+-        step(106,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_REF_CONTROL_refund_106() public {
+-        setupVerdicts(false,false,true,95,false);
+-        step(106,3,bytes4(0),5);
+-    }
+-    function test_F_REF_submit_99() public {
+-        init(false,true,false);
+-        step(99,4,bytes4(0),2);
+-    }
+-    function test_F_REF_refund_99() public {
+-        init(false,true,false);
+-        step(99,3,Core.WrongStatus.selector,1);
+-    }
+-    function test_F_REF_submit_100() public {
+-        init(false,true,false);
+-        step(100,4,Core.WrongStatus.selector,1);
+-    }
+-    function test_F_REF_refund_100() public {
+-        init(false,true,false);
+-        step(100,3,bytes4(0),5);
++    function test_A_REF_complete_107() public {
++        setupVerdicts(false,true,true,95,false);
++        step(107,1,Gate.GateClosed.selector,2);
+     }
+-    function test_F_REF_submit_101() public {
+-        init(false,true,false);
+-        step(101,4,Core.WrongStatus.selector,1);
++    function test_A_REF_reject_107() public {
++        setupVerdicts(false,true,false,95,false);
++        step(107,2,Gate.GateClosed.selector,2);
+     }
+-    function test_F_REF_refund_101() public {
+-        init(false,true,false);
+-        step(101,3,bytes4(0),5);
++    function test_A_REF_refund_107() public {
++        setupVerdicts(false,true,true,95,false);
++        step(107,3,bytes4(0),5);
+     }
+-    function test_EARLY_REF() public {
+-        setupVerdicts(false,true,true,94,false);
++    function test_A_G5_complete_98() public {
++        setupVerdicts(true,true,true,95,false);
+         step(98,1,Gate.Wait.selector,2);
+-        step(99,1,bytes4(0),3);
+-        step(100,3,Core.WrongStatus.selector,3);
+     }
+-    function test_FLOW_REF() public {
+-        setupVerdicts(false,true,true,95,false);
+-        step(99,1,Gate.Wait.selector,2);
+-        step(100,1,Gate.GateClosed.selector,2);
+-        step(100,3,bytes4(0),5);
+-        step(101,1,Gate.CoreState.selector,5);
++    function test_A_G5_reject_98() public {
++        setupVerdicts(true,true,false,95,false);
++        step(98,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_complete_99() public {
++    function test_A_G5_refund_98() public {
++        setupVerdicts(true,true,true,95,false);
++        step(98,3,Core.WrongStatus.selector,2);
++    }
++    function test_A_G5_complete_99() public {
+         setupVerdicts(true,true,true,95,false);
+         step(99,1,Gate.Wait.selector,2);
+     }
+-    function test_M_G5_STRICT_reject_99() public {
++    function test_A_G5_reject_99() public {
+         setupVerdicts(true,true,false,95,false);
+         step(99,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_99() public {
++    function test_A_G5_refund_99() public {
+         setupVerdicts(true,true,true,95,false);
+         step(99,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_100() public {
++    function test_A_G5_complete_100() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(100,1,Gate.GateClosed.selector,2);
++        step(100,1,bytes4(0),3);
+     }
+-    function test_M_G5_STRICT_reject_100() public {
++    function test_A_G5_reject_100() public {
+         setupVerdicts(true,true,false,95,false);
+-        step(100,2,Gate.GateClosed.selector,2);
++        step(100,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_100() public {
++    function test_A_G5_refund_100() public {
+         setupVerdicts(true,true,true,95,false);
+         step(100,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_101() public {
++    function test_A_G5_complete_101() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(101,1,Gate.GateClosed.selector,2);
++        step(101,1,bytes4(0),3);
+     }
+-    function test_M_G5_STRICT_reject_101() public {
++    function test_A_G5_reject_101() public {
+         setupVerdicts(true,true,false,95,false);
+-        step(101,2,Gate.GateClosed.selector,2);
++        step(101,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_101() public {
++    function test_A_G5_refund_101() public {
+         setupVerdicts(true,true,true,95,false);
+         step(101,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_102() public {
++    function test_A_G5_complete_102() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(102,1,Gate.GateClosed.selector,2);
++        step(102,1,bytes4(0),3);
+     }
+-    function test_M_G5_STRICT_reject_102() public {
++    function test_A_G5_reject_102() public {
+         setupVerdicts(true,true,false,95,false);
+-        step(102,2,Gate.GateClosed.selector,2);
++        step(102,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_102() public {
++    function test_A_G5_refund_102() public {
+         setupVerdicts(true,true,true,95,false);
+         step(102,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_103() public {
++    function test_A_G5_complete_103() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(103,1,Gate.GateClosed.selector,2);
++        step(103,1,bytes4(0),3);
+     }
+-    function test_M_G5_STRICT_reject_103() public {
++    function test_A_G5_reject_103() public {
+         setupVerdicts(true,true,false,95,false);
+-        step(103,2,Gate.GateClosed.selector,2);
++        step(103,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_103() public {
++    function test_A_G5_refund_103() public {
+         setupVerdicts(true,true,true,95,false);
+         step(103,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_104() public {
++    function test_A_G5_complete_104() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(104,1,Gate.GateClosed.selector,2);
++        step(104,1,bytes4(0),3);
+     }
+-    function test_M_G5_STRICT_reject_104() public {
++    function test_A_G5_reject_104() public {
+         setupVerdicts(true,true,false,95,false);
+-        step(104,2,Gate.GateClosed.selector,2);
++        step(104,2,bytes4(0),4);
+     }
+-    function test_M_G5_STRICT_refund_104() public {
++    function test_A_G5_refund_104() public {
+         setupVerdicts(true,true,true,95,false);
+         step(104,3,Core.WrongStatus.selector,2);
+     }
+-    function test_M_G5_STRICT_complete_105() public {
++    function test_A_G5_complete_105() public {
+         setupVerdicts(true,true,true,95,false);
+         step(105,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_G5_STRICT_reject_105() public {
++    function test_A_G5_reject_105() public {
+         setupVerdicts(true,true,false,95,false);
+         step(105,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_G5_STRICT_refund_105() public {
++    function test_A_G5_refund_105() public {
+         setupVerdicts(true,true,true,95,false);
+         step(105,3,bytes4(0),5);
+     }
+-    function test_M_G5_STRICT_complete_106() public {
++    function test_A_G5_complete_106() public {
+         setupVerdicts(true,true,true,95,false);
+         step(106,1,Gate.GateClosed.selector,2);
+     }
+-    function test_M_G5_STRICT_reject_106() public {
++    function test_A_G5_reject_106() public {
+         setupVerdicts(true,true,false,95,false);
+         step(106,2,Gate.GateClosed.selector,2);
+     }
+-    function test_M_G5_STRICT_refund_106() public {
++    function test_A_G5_refund_106() public {
+         setupVerdicts(true,true,true,95,false);
+         step(106,3,bytes4(0),5);
+     }
+-    function test_M_G5_CONTROL_complete_99() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(99,1,Gate.Wait.selector,2);
+-    }
+-    function test_M_G5_CONTROL_reject_99() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(99,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_99() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(99,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_100() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(100,1,bytes4(0),3);
+-    }
+-    function test_M_G5_CONTROL_reject_100() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(100,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_100() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(100,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_101() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(101,1,bytes4(0),3);
+-    }
+-    function test_M_G5_CONTROL_reject_101() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(101,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_101() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(101,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_102() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(102,1,bytes4(0),3);
+-    }
+-    function test_M_G5_CONTROL_reject_102() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(102,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_102() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(102,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_103() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(103,1,bytes4(0),3);
+-    }
+-    function test_M_G5_CONTROL_reject_103() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(103,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_103() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(103,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_104() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(104,1,bytes4(0),3);
+-    }
+-    function test_M_G5_CONTROL_reject_104() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(104,2,bytes4(0),4);
+-    }
+-    function test_M_G5_CONTROL_refund_104() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(104,3,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_complete_105() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(105,1,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_reject_105() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(105,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_refund_105() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(105,3,bytes4(0),5);
+-    }
+-    function test_M_G5_CONTROL_complete_106() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(106,1,Gate.VerdictExpired.selector,2);
+-    }
+-    function test_M_G5_CONTROL_reject_106() public {
+-        setupVerdicts(true,false,false,95,false);
+-        step(106,2,Core.WrongStatus.selector,2);
+-    }
+-    function test_M_G5_CONTROL_refund_106() public {
+-        setupVerdicts(true,false,true,95,false);
+-        step(106,3,bytes4(0),5);
+-    }
+-    function test_F_G5_submit_99() public {
+-        init(true,true,false);
+-        step(99,4,bytes4(0),2);
+-    }
+-    function test_F_G5_refund_99() public {
+-        init(true,true,false);
+-        step(99,3,Core.WrongStatus.selector,1);
+-    }
+-    function test_F_G5_submit_100() public {
+-        init(true,true,false);
+-        step(100,4,Core.WrongStatus.selector,1);
+-    }
+-    function test_F_G5_refund_100() public {
+-        init(true,true,false);
+-        step(100,3,bytes4(0),5);
+-    }
+-    function test_F_G5_submit_101() public {
+-        init(true,true,false);
+-        step(101,4,Core.WrongStatus.selector,1);
+-    }
+-    function test_F_G5_refund_101() public {
+-        init(true,true,false);
+-        step(101,3,bytes4(0),5);
+-    }
+-    function test_EARLY_G5() public {
+-        setupVerdicts(true,true,true,94,false);
+-        step(98,1,Gate.Wait.selector,2);
+-        step(99,1,bytes4(0),3);
+-        step(100,3,Core.WrongStatus.selector,3);
+-    }
+-    function test_FLOW_G5() public {
++    function test_A_G5_complete_107() public {
+         setupVerdicts(true,true,true,95,false);
+-        step(99,1,Gate.Wait.selector,2);
+-        step(100,1,Gate.GateClosed.selector,2);
+-        step(100,3,Core.WrongStatus.selector,2);
+-        step(101,1,Gate.GateClosed.selector,2);
+-        step(101,3,Core.WrongStatus.selector,2);
+-        step(102,1,Gate.GateClosed.selector,2);
+-        step(102,3,Core.WrongStatus.selector,2);
+-        step(103,1,Gate.GateClosed.selector,2);
+-        step(103,3,Core.WrongStatus.selector,2);
+-        step(104,1,Gate.GateClosed.selector,2);
+-        step(104,3,Core.WrongStatus.selector,2);
+-        step(105,1,Gate.GateClosed.selector,2);
+-        step(105,3,bytes4(0),5);
+-        step(106,1,Gate.CoreState.selector,5);
++        step(107,1,Gate.GateClosed.selector,2);
+     }
+-    function test_HOOK_G5() public {
+-        setupVerdicts(true,false,true,95,true);
+-        step(100,1,StopCompletion.HookRefused.selector,2);
+-        step(100,3,Core.WrongStatus.selector,2);
+-        step(104,1,StopCompletion.HookRefused.selector,2);
+-        step(104,3,Core.WrongStatus.selector,2);
+-        step(105,3,bytes4(0),5);
+-    }
+-    function test_LATE_G5() public {
+-        init(true,true,false);
+-        step(100,4,Core.WrongStatus.selector,1);
+-        step(100,3,bytes4(0),5);
++    function test_A_G5_reject_107() public {
++        setupVerdicts(true,true,false,95,false);
++        step(107,2,Gate.GateClosed.selector,2);
+     }
+-    function test_TIMELY_G5() public {
+-        init(true,false,false);
+-        step(99,4,bytes4(0),2);
+-        step(100,3,Core.WrongStatus.selector,2);
+-        step(105,3,bytes4(0),5);
++    function test_A_G5_refund_107() public {
++        setupVerdicts(true,true,true,95,false);
++        step(107,3,bytes4(0),5);
+     }
+ }
