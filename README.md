@@ -125,6 +125,7 @@ its claim from bytes and is wired into CI.
 | [`verdict-ref-v1-adapter`](examples/verdict-ref-v1-adapter) | microsoft/autogen#7353 (giskard09) — recomputes all 4 of their published verdict-ref-v1 vectors byte-identical under our own hash function, then emits a NEW verdict_object programmatically from a real live `/review` call (not a hand-typed one-off) |
 | [`cross-layer-call-digest-vectors`](examples/cross-layer-call-digest-vectors) | microsoft/autogen#7405 (giskard09's `action_ref`/`authorization_ref`, reference confirmed by author) joined with our own `call_digest` convention — provider/gate agreement on the same call, a rewrite visible at two independent digest layers, and a `not_reached` marker (our own shipped `governed_workbench.py` shape) for a call that never reached an inner layer at all |
 | [`sold-agent`](examples/sold-agent) | an agent changes owner: its HCS-14 identifier before and after the sale, and six ERC-8373 outcomes for the key record, decided by the checker published with that ERC (pinned, unmodified) |
+| [`x402-attested-delivery`](examples/x402-attested-delivery) | 14 signed cases for x402's draft agent-trust extension (v0.6): when a delivery attestation is usable, and when it counts as independent; four carry a question the draft leaves open |
 
 Each is the executable form of a thread the suite tracks — "conformant" means *recomputes*, never *we say so*.
 

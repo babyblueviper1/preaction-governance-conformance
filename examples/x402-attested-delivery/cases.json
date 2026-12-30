@@ -1,0 +1,471 @@
+{
+ "draft": "x402-foundation/x402#4868",
+ "draft_commit": "9987e6af7a09e6944a5526029344b2546df24fb9",
+ "draft_version": "0.6",
+ "cases": [
+  {
+   "name": "met",
+   "why": "An independent attester signed 'met' for this payment, these bytes and these criteria.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x009fe6d015b758d8ae96d8e5da8517346b6ca2402ea2d109ff5e9d78affc6019a31c0fb879215c81beee2e325f9607f18e795535844071ac58087cab68b68e09"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": true,
+    "criteria": "verified"
+   }
+  },
+  {
+   "name": "met_other_member_order",
+   "why": "Same values, members sent in another order. RFC 8785 sorts them, so the signature still holds.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "attesterSignature": "0x009fe6d015b758d8ae96d8e5da8517346b6ca2402ea2d109ff5e9d78affc6019a31c0fb879215c81beee2e325f9607f18e795535844071ac58087cab68b68e09",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "attestationResult": "met",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "type": "attestation"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": true,
+    "criteria": "verified"
+   }
+  },
+  {
+   "name": "result_changed_after_signing",
+   "why": "The attester signed 'not-met'; the server shows 'met'.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0xfaefb98cfcb20bee944a85474a46e720d1cb57c7ed88a8fe9b4fcf710c345f6ac15fb2b90febfd2cc1e50b81f871e2ee1e814eebf566f60c5d8abdaf6ac24e02"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "signed_by_another_key",
+   "why": "The signature is valid, but not under the key named in `attester`.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x42b8f0b0ed0cc433ef78da9c5ddbd1a1d74a780743a193cf1b391584b64c6106ce323e3da4eb5d5a8fd40b6b90b2e6e248e1d047103a8dbb9e8c57409aba7803"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "attester_is_the_server",
+   "why": "The server attests its own delivery. The signature is fine; it is not independent verification.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0xf8d2e3a6a4681ead4d0b1b42a654c5d9225303778762efa28374a4586d5e3e58ef69e9d982516713302e016ecc738841864c275d8a2fd8843bc87fe109a4380b"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": false,
+    "criteria": null
+   },
+   "open_in_v0.6": "Which state `criteria` takes when the only attestation is a self-attestation."
+  },
+  {
+   "name": "attester_is_pay_to",
+   "why": "The party that was paid attests the delivery.",
+   "payment": {
+    "payTo": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x009fe6d015b758d8ae96d8e5da8517346b6ca2402ea2d109ff5e9d78affc6019a31c0fb879215c81beee2e325f9607f18e795535844071ac58087cab68b68e09"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": false,
+    "criteria": null
+   },
+   "open_in_v0.6": "Which state `criteria` takes when the only attestation is a self-attestation."
+  },
+  {
+   "name": "no_criteria_before_payment",
+   "why": "No `criteriaHash` in PaymentRequired, one in the proof: the criteria could have been chosen after delivery.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {}
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x009fe6d015b758d8ae96d8e5da8517346b6ca2402ea2d109ff5e9d78affc6019a31c0fb879215c81beee2e325f9607f18e795535844071ac58087cab68b68e09"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "verifier_absent"
+   }
+  },
+  {
+   "name": "other_criteria",
+   "why": "The proof is about other criteria than the ones published before payment.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0x036f6c131d45466a5b774900bec38ccdadf6aa22a42ac3448c6a7eb78b4e5b4a",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x0f0a599650bc5dd5c57e926ea491ea3985743f47c591189b3677e3c149b81bda72f6fa5e0a1b7a985d809701804c24f20d2d3e32505447a27c83df5624008f06"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "other_interaction",
+   "why": "A valid attestation from another payment, replayed on this one.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x947bcd3276a6a49e1825414a908cc6af9c7606bf8cb46c31bc1c85a4db2566a2c5197eada7e0d3acd58a6256351742f2e2e14a7525d80d94ddad5fd0d9b7c409"
+    },
+    "interactionId": "0xc602320dba77a28baba41ea50ece7eeac88ebcfe7ddab156841d80e186dc331e"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "other_settle_tx",
+   "why": "The attestation names another settle transaction.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x95b68689292ca610af524d767995272cbfe2b6bb08904e358cce25ae599f0a33",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x3c6bf019f33acd3cd64edb25108ec7a2a43c27e76c5b5a2874f8d5ffd6dbab2eb3ceb75a6f969be37462cb30df654134d00a14877624c496a824e2d6faa14306"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "other_nonce",
+   "why": "The attestation names another request's nonce.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0xe889d30b85421e8cc830d15f3b5008c1896600e9a9129e09bd301483cefe8981",
+     "attesterSignature": "0x2b202f833763d9969a5c0f28d62e449469ebbe7aa8414b5fc7dd6b8b4b2a34474e8118ee91e7464aa8534f5b65a3cc5dfeabca2f996a8565093360455a78e101"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "other_bytes",
+   "why": "The attester looked at other bytes than the ones delivered.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "met",
+     "contentHash": "0x4a00abfaeac8fef6e0bb64f9da49e663817f4bfe5c195b263da6fac4188af35b",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x8a794e4d6c02b921cfb4b23bef329618eae935acd4e333598bb654ae123ee53a0e62b5bfad893d976f3975c2a4a7915869d3f399b217763b1c7728e332952406"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "not_met",
+   "why": "An independent attester checked and signed 'not-met'. This is a finding, not a missing check.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "not-met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0xfaefb98cfcb20bee944a85474a46e720d1cb57c7ed88a8fe9b4fcf710c345f6ac15fb2b90febfd2cc1e50b81f871e2ee1e814eebf566f60c5d8abdaf6ac24e02"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": true,
+    "criteria": null
+   },
+   "open_in_v0.6": "A signed 'not-met' has no state of its own. `unverified` also covers a broken signature, so a reader can't tell a finding against the seller from no usable check."
+  },
+  {
+   "name": "not_evaluated",
+   "why": "The attester signed that a criterion could not be checked.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "did:key:z6MkruSLYTEucj7yr2NG9rg8arMqu3xJXae1SBv9KqawMhCD",
+     "attestationResult": "not-evaluated",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x3a87f37e0f049c1e5af19a3cce47a0b6c0d412bcd739e8e7817e0404cf4eb362c02699ef045078c15dbeb6da9f9164e04264bd6af20bbc8554d899525c239b06"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": true,
+    "criteria": null
+   },
+   "open_in_v0.6": "Whether this is `verifier_absent` or `could_not_evaluate`. Only the second is retryable, and asking again won't change a signed answer."
+  }
+ ]
+}
