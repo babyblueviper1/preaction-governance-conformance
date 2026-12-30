@@ -1,0 +1,57 @@
+{
+ "description": "The same agent's HCS-14 identifier before and after the sale. Illustrative values.",
+ "cases": [
+  {
+   "name": "A identified by its domain; the domain goes with the sale",
+   "before": {
+    "registry": "example-registry",
+    "name": "Invoice Helper",
+    "version": "1.0.0",
+    "protocol": "a2a",
+    "nativeId": "agent.example",
+    "skills": [
+     0,
+     17
+    ]
+   },
+   "after": {
+    "registry": "example-registry",
+    "name": "Invoice Helper",
+    "version": "1.0.0",
+    "protocol": "a2a",
+    "nativeId": "agent.example",
+    "skills": [
+     0,
+     17
+    ]
+   },
+   "expected": "same_aid"
+  },
+  {
+   "name": "B identified by its owner's account; the buyer uses another account",
+   "before": {
+    "registry": "example-registry",
+    "name": "Invoice Helper",
+    "version": "1.0.0",
+    "protocol": "a2a",
+    "nativeId": "eip155:1:0x5e11e40000000000000000000000000000000a01",
+    "skills": [
+     0,
+     17
+    ]
+   },
+   "after": {
+    "registry": "example-registry",
+    "name": "Invoice Helper",
+    "version": "1.0.0",
+    "protocol": "a2a",
+    "nativeId": "eip155:1:0xb0e70000000000000000000000000000000000b1",
+    "skills": [
+     0,
+     17
+    ]
+   },
+   "expected": "different_aid"
+  }
+ ]
+}

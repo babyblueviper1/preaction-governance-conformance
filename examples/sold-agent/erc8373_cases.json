@@ -1,0 +1,386 @@
+{
+ "description": "One agent, sold once: the ERC-8373 result for each thing the new or the old owner might do with the key record. Keys, addresses and positions are illustrative.",
+ "succession_cases": [
+  {
+   "name": "1 buyer links to the seller's key record and names the sale; new work under the buyer's key",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": true,
+   "registry": true,
+   "binding": {
+    "id": "buyer-binding",
+    "predecessor": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 3000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0xb0e70000000000000000000000000000000000b1",
+    "pq_pubkey": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e",
+    "possession": "verified",
+    "continuity_signature": null,
+    "succession_transfer": {
+     "chainId": 1,
+     "blockNumber": 2000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "anchor_time": 3000
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": false
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "admit",
+    "evidence": "verified"
+   },
+   "note": "Succession of ownership. Nothing is required from the seller's keys.",
+   "artifact": {
+    "anchor_time": 3200,
+    "pq_companion_key": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e"
+   },
+   "expected_artifact": {
+    "in_force": "buyer-binding",
+    "companion": "valid"
+   }
+  },
+  {
+   "name": "2 same, new work signed with the seller's old key",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": true,
+   "registry": true,
+   "binding": {
+    "id": "buyer-binding",
+    "predecessor": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 3000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0xb0e70000000000000000000000000000000000b1",
+    "pq_pubkey": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e",
+    "possession": "verified",
+    "continuity_signature": null,
+    "succession_transfer": {
+     "chainId": 1,
+     "blockNumber": 2000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "anchor_time": 3000
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": false
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "admit",
+    "evidence": "verified"
+   },
+   "note": "The seller's key carries no authority over later work once the buyer's binding is in force.",
+   "artifact": {
+    "anchor_time": 3200,
+    "pq_companion_key": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b"
+   },
+   "expected_artifact": {
+    "in_force": "buyer-binding",
+    "companion": "refuted"
+   }
+  },
+  {
+   "name": "3 buyer starts a fresh key record with no link to the seller's",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": true,
+   "registry": true,
+   "binding": {
+    "id": "buyer-fresh-start",
+    "predecessor": null,
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 3000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0xb0e70000000000000000000000000000000000b1",
+    "pq_pubkey": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e",
+    "possession": "verified",
+    "continuity_signature": null,
+    "succession_transfer": {
+     "chainId": 1,
+     "blockNumber": 2000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "anchor_time": 3000
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": false
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "refuse",
+    "evidence": "refuted"
+   },
+   "note": "Step 3. A sale cannot start a chain that avoids the earlier history."
+  },
+  {
+   "name": "4 an incident was recorded before the sale and never cleared; the buyer only links",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": true,
+   "registry": true,
+   "binding": {
+    "id": "buyer-binding",
+    "predecessor": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 3000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0xb0e70000000000000000000000000000000000b1",
+    "pq_pubkey": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e",
+    "possession": "verified",
+    "continuity_signature": null,
+    "succession_transfer": {
+     "chainId": 1,
+     "blockNumber": 2000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "anchor_time": 3000
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": true
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "refuse",
+    "evidence": "refuted"
+   },
+   "note": "Steps 6 and 7. The incident survives the sale; a fleet recovery is needed to lift it."
+  },
+  {
+   "name": "5 seller replaces the key after the sale",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": true,
+   "registry": true,
+   "binding": {
+    "id": "seller-late-rotation",
+    "predecessor": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 2500,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "c0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0dec0de",
+    "possession": "verified",
+    "continuity_signature": "predecessor_pq",
+    "succession_transfer": null,
+    "anchor_time": 2500
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": false
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "refuse",
+    "evidence": "refuted"
+   },
+   "note": "Rotation after a transfer: the seller still holds the key but no longer owns the identity."
+  },
+  {
+   "name": "6 the list of ownership changes cannot be read in full",
+   "tip": {
+    "id": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 1000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0x5e11e40000000000000000000000000000000a01",
+    "pq_pubkey": "6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b6e2b",
+    "anchor_time": 1000
+   },
+   "transfers": [
+    {
+     "pos": {
+      "chainId": 1,
+      "blockNumber": 2000,
+      "transactionIndex": 0,
+      "logIndex": 0
+     },
+     "from": "0x5e11e40000000000000000000000000000000a01",
+     "to": "0xb0e70000000000000000000000000000000000b1",
+     "evidence": "verified"
+    }
+   ],
+   "transfers_complete": false,
+   "registry": true,
+   "binding": {
+    "id": "buyer-binding",
+    "predecessor": "seller-binding",
+    "pos": {
+     "chainId": 1,
+     "blockNumber": 3000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "secp256k1_pubkey": "0xb0e70000000000000000000000000000000000b1",
+    "pq_pubkey": "b07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07eb07e",
+    "possession": "verified",
+    "continuity_signature": null,
+    "succession_transfer": {
+     "chainId": 1,
+     "blockNumber": 2000,
+     "transactionIndex": 0,
+     "logIndex": 0
+    },
+    "anchor_time": 3000
+   },
+   "terminal": {
+    "terminal_owner": false,
+    "unlifted_incident": false
+   },
+   "recovery": null,
+   "expected": {
+    "decision": "refuse",
+    "evidence": "unverifiable"
+   },
+   "note": "Succession condition (iv). A partial list is never read as 'no other sale'."
+  }
+ ],
+ "recovery_distinct_key_cases": [],
+ "held_rotation_admission_cases": [],
+ "anchor_finality_cases": [],
+ "rotation_resolution_cases": []
+}
