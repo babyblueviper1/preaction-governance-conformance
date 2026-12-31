@@ -1,0 +1,387 @@
+{
+ "about": "Test cases for deliverableHash and reasonCode in the x402 outside-verdict proposal (x402-foundation/x402#4324). All values are made up.",
+ "nothing_arrived": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199",
+ "order": [
+  "judgment_missing",
+  "judgment_worker_failed",
+  "judgment_late",
+  "judgment_empty",
+  "judgment_error_in_result",
+  "judgment_fields_missing",
+  "judgment_schema_mismatch",
+  "judgment_file_differs",
+  "judgment_missing_without_deadline",
+  "judgment_worker_reports_delivery",
+  "judgment_verifier_absent",
+  "judgment_criteria_ambiguous",
+  "judgment_nothing_to_compare",
+  "judgment_unreadable",
+  "judgment_fingerprints_differ",
+  "judgment_fields_present",
+  "judgment_schema_matches",
+  "judgment_file_matches"
+ ],
+ "codes": {
+  "judgment_missing": {
+   "level": "fail",
+   "arrival": "none"
+  },
+  "judgment_worker_failed": {
+   "level": "fail",
+   "arrival": "either"
+  },
+  "judgment_late": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_empty": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_error_in_result": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_fields_missing": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_schema_mismatch": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_file_differs": {
+   "level": "fail",
+   "arrival": "some"
+  },
+  "judgment_missing_without_deadline": {
+   "level": "undecided",
+   "arrival": "none"
+  },
+  "judgment_worker_reports_delivery": {
+   "level": "undecided",
+   "arrival": "none"
+  },
+  "judgment_verifier_absent": {
+   "level": "undecided",
+   "arrival": "either"
+  },
+  "judgment_criteria_ambiguous": {
+   "level": "undecided",
+   "arrival": "some"
+  },
+  "judgment_nothing_to_compare": {
+   "level": "undecided",
+   "arrival": "some"
+  },
+  "judgment_unreadable": {
+   "level": "undecided",
+   "arrival": "some"
+  },
+  "judgment_fingerprints_differ": {
+   "level": "undecided",
+   "arrival": "some"
+  },
+  "judgment_fields_present": {
+   "level": "pass",
+   "arrival": "some"
+  },
+  "judgment_schema_matches": {
+   "level": "pass",
+   "arrival": "some"
+  },
+  "judgment_file_matches": {
+   "level": "pass",
+   "arrival": "some"
+  }
+ },
+ "cases": [
+  {
+   "name": "missing",
+   "delivered": null,
+   "reasons": [
+    "judgment_missing"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_missing",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "missing_without_deadline",
+   "delivered": null,
+   "reasons": [
+    "judgment_missing_without_deadline"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_missing_without_deadline",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "seller_reports_a_delivery_the_buyer_did_not_get",
+   "delivered": null,
+   "reasons": [
+    "judgment_worker_reports_delivery"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_worker_reports_delivery",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "missing_signed_with_the_digest_of_an_empty_file",
+   "delivered": null,
+   "reasons": [
+    "judgment_missing"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_missing",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": [
+    "wrong_digest",
+    "code_says_nothing_arrived"
+   ]
+  },
+  {
+   "name": "missing_signed_with_zero",
+   "delivered": null,
+   "reasons": [
+    "judgment_missing"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_missing",
+    "deliverableHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "broken_rules": [
+    "wrong_digest",
+    "code_says_nothing_arrived"
+   ]
+  },
+  {
+   "name": "empty_file",
+   "delivered": "",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "empty_file_signed_as_nothing_arrived",
+   "delivered": "",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": [
+    "wrong_digest",
+    "code_says_something_arrived",
+    "empty_without_the_empty_digest"
+   ]
+  },
+  {
+   "name": "empty_file_after_a_verdict_that_nothing_arrived",
+   "delivered": "",
+   "first_deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "the_same_with_one_digest_for_both",
+   "delivered": "",
+   "first_deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": [
+    "redelivery_has_the_first_digest"
+   ]
+  },
+  {
+   "name": "worker_failed_without_a_file",
+   "delivered": null,
+   "reasons": [
+    "judgment_worker_failed"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_worker_failed",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "worker_failed_with_a_file",
+   "delivered": "{\"total\":41}",
+   "reasons": [
+    "judgment_worker_failed"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_worker_failed",
+    "deliverableHash": "0x29a398fc870f85d873eafe831de49a85d670b9996dd384287f4fb53b9d44eab1"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "pass_with_the_digest_for_nothing",
+   "delivered": "{\"total\":41}",
+   "reasons": [
+    "judgment_file_matches"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_file_matches",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": [
+    "wrong_digest",
+    "code_says_something_arrived"
+   ]
+  },
+  {
+   "name": "agreed_part_present",
+   "delivered": "{\"meta\":{\"run\":7},\"result\":{\"total\":41}}",
+   "part": "result",
+   "reasons": [
+    "judgment_fields_present"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_fields_present",
+    "deliverableHash": "0x29a398fc870f85d873eafe831de49a85d670b9996dd384287f4fb53b9d44eab1"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "agreed_part_present_digest_of_the_whole_response",
+   "delivered": "{\"meta\":{\"run\":7},\"result\":{\"total\":41}}",
+   "part": "result",
+   "reasons": [
+    "judgment_fields_present"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_fields_present",
+    "deliverableHash": "0x9f0218300380179a23cf79b8ddcba521f2297147e9e27040566211b876ec1f9c"
+   },
+   "broken_rules": [
+    "wrong_digest"
+   ]
+  },
+  {
+   "name": "agreed_part_not_in_the_response",
+   "delivered": "{\"meta\":{\"run\":7}}",
+   "part": "result",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "agreed_part_not_in_the_response_digest_of_the_whole_response",
+   "delivered": "{\"meta\":{\"run\":7}}",
+   "part": "result",
+   "reasons": [
+    "judgment_empty"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty",
+    "deliverableHash": "0xfe3d006b1424e9c561b7f7147c4a6d6cc017d5f83b6817a3d0009e4c32bc1fd5"
+   },
+   "broken_rules": [
+    "wrong_digest",
+    "empty_without_the_empty_digest"
+   ]
+  },
+  {
+   "name": "late_and_a_field_missing",
+   "delivered": "{\"sum\":41}",
+   "reasons": [
+    "judgment_fields_missing",
+    "judgment_late"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_late",
+    "deliverableHash": "0x2b5ff560a0a61985f1fe362634fed9ea99f9d3ca7713eaf9b5d568c3f23dd8cf"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "late_and_a_field_missing_signed_as_the_other_code",
+   "delivered": "{\"sum\":41}",
+   "reasons": [
+    "judgment_fields_missing",
+    "judgment_late"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_fields_missing",
+    "deliverableHash": "0x2b5ff560a0a61985f1fe362634fed9ea99f9d3ca7713eaf9b5d568c3f23dd8cf"
+   },
+   "broken_rules": [
+    "not_the_deciding_code"
+   ]
+  },
+  {
+   "name": "late_and_unreadable",
+   "delivered": "\u0000\u0001",
+   "reasons": [
+    "judgment_unreadable",
+    "judgment_late"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_late",
+    "deliverableHash": "0xb413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "late_and_unreadable_signed_as_undecided",
+   "delivered": "\u0000\u0001",
+   "reasons": [
+    "judgment_unreadable",
+    "judgment_late"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_unreadable",
+    "deliverableHash": "0xb413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+   },
+   "broken_rules": [
+    "not_the_deciding_code"
+   ]
+  },
+  {
+   "name": "late_and_empty",
+   "delivered": "",
+   "reasons": [
+    "judgment_empty",
+    "judgment_late"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_late",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": []
+  }
+ ]
+}
