@@ -15,7 +15,9 @@
   "judgment_verifier_absent",
   "judgment_criteria_ambiguous",
   "judgment_nothing_to_compare",
+  "judgment_arrival_time_unproven",
   "judgment_unreadable",
+  "judgment_empty_list",
   "judgment_fingerprints_differ",
   "judgment_fields_present",
   "judgment_schema_matches",
@@ -74,7 +76,15 @@
    "level": "undecided",
    "arrival": "some"
   },
+  "judgment_arrival_time_unproven": {
+   "level": "undecided",
+   "arrival": "some"
+  },
   "judgment_unreadable": {
+   "level": "undecided",
+   "arrival": "either"
+  },
+  "judgment_empty_list": {
    "level": "undecided",
    "arrival": "some"
   },
@@ -382,6 +392,84 @@
     "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "broken_rules": []
+  },
+  {
+   "name": "unreadable_and_unknown_whether_anything_arrived",
+   "delivered": null,
+   "reasons": [
+    "judgment_unreadable"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_unreadable",
+    "deliverableHash": "0xca52304a52cbd11c681f683d1ba4c0a5fc3f5fe1840cfce5021e3ef789d5d199"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "unreadable_bytes_arrived",
+   "delivered": "\u0000\u0001",
+   "reasons": [
+    "judgment_unreadable"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_unreadable",
+    "deliverableHash": "0xb413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "empty_list",
+   "delivered": "[]",
+   "reasons": [
+    "judgment_empty_list"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty_list",
+    "deliverableHash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "empty_list_with_the_digest_of_no_bytes",
+   "delivered": "[]",
+   "reasons": [
+    "judgment_empty_list"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_empty_list",
+    "deliverableHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "broken_rules": [
+    "wrong_digest"
+   ]
+  },
+  {
+   "name": "arrival_time_unproven",
+   "delivered": "{\"total\":41}",
+   "reasons": [
+    "judgment_arrival_time_unproven",
+    "judgment_fields_present"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_arrival_time_unproven",
+    "deliverableHash": "0x29a398fc870f85d873eafe831de49a85d670b9996dd384287f4fb53b9d44eab1"
+   },
+   "broken_rules": []
+  },
+  {
+   "name": "arrival_time_unproven_signed_as_a_pass",
+   "delivered": "{\"total\":41}",
+   "reasons": [
+    "judgment_arrival_time_unproven",
+    "judgment_fields_present"
+   ],
+   "verdict": {
+    "reasonCode": "judgment_fields_present",
+    "deliverableHash": "0x29a398fc870f85d873eafe831de49a85d670b9996dd384287f4fb53b9d44eab1"
+   },
+   "broken_rules": [
+    "not_the_deciding_code"
+   ]
   }
  ]
 }
