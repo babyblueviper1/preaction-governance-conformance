@@ -1,7 +1,7 @@
 {
  "draft": "x402-foundation/x402#4868",
- "draft_commit": "9987e6af7a09e6944a5526029344b2546df24fb9",
- "draft_version": "0.6",
+ "draft_commit": "7d60a53f9dfdebef777d5bf374e94d58d2eee954",
+ "draft_version": "0.7",
  "cases": [
   {
    "name": "met",
@@ -165,9 +165,8 @@
    "expect": {
     "usable": true,
     "counts_as_independent": false,
-    "criteria": null
-   },
-   "open_in_v0.6": "Which state `criteria` takes when the only attestation is a self-attestation."
+    "criteria": "verifier_absent"
+   }
   },
   {
    "name": "attester_is_pay_to",
@@ -199,9 +198,8 @@
    "expect": {
     "usable": true,
     "counts_as_independent": false,
-    "criteria": null
-   },
-   "open_in_v0.6": "Which state `criteria` takes when the only attestation is a self-attestation."
+    "criteria": "verifier_absent"
+   }
   },
   {
    "name": "no_criteria_before_payment",
@@ -429,13 +427,12 @@
    "expect": {
     "usable": true,
     "counts_as_independent": true,
-    "criteria": null
-   },
-   "open_in_v0.6": "A signed 'not-met' has no state of its own. `unverified` also covers a broken signature, so a reader can't tell a finding against the seller from no usable check."
+    "criteria": "not_met"
+   }
   },
   {
    "name": "not_evaluated",
-   "why": "The attester signed that a criterion could not be checked.",
+   "why": "The attester signed that a criterion could not be checked. Asking again won't change a signed answer.",
    "payment": {
     "payTo": "0x2222222222222222222222222222222222222222",
     "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
@@ -463,9 +460,107 @@
    "expect": {
     "usable": true,
     "counts_as_independent": true,
-    "criteria": null
+    "criteria": "verifier_absent"
+   }
+  },
+  {
+   "name": "address_attester_met",
+   "why": "The attester is an EVM address and signed the canonical bytes with EIP-191 personal_sign.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
    },
-   "open_in_v0.6": "Whether this is `verifier_absent` or `could_not_evaluate`. Only the second is retryable, and asking again won't change a signed answer."
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "0x9E126Bb2c99597fa19CAAf17AEb1253d827EEa35",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0xf50c71243136e6d5974539e50159fbcf923f7a2ec0a12d9b4f539b602d93610f159f499aa45a1b285e1fa2b326eff5bd06a71f340c92e64122fb5b559bd418361b"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": true,
+    "criteria": "verified"
+   }
+  },
+  {
+   "name": "address_signed_without_prefix",
+   "why": "The same address signed the keccak256 of the canonical bytes without the EIP-191 prefix.",
+   "payment": {
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "0x9E126Bb2c99597fa19CAAf17AEb1253d827EEa35",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x43543c7dcdf787e29fbb1eabdcfeac84b9d42cd927a40e9ab45f9fcf4f177a54120a91e73579ff3779f6dd216daa00015ec1055830305ed8c3b45f3c94c292a71c"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": false,
+    "counts_as_independent": false,
+    "criteria": "unverified"
+   }
+  },
+  {
+   "name": "address_is_pay_to_in_lower_case",
+   "why": "The attester is the payTo account. One is written in checksum case, the other in lower case; the account is the same.",
+   "payment": {
+    "payTo": "0x9E126Bb2c99597fa19CAAf17AEb1253d827EEa35",
+    "server": "did:key:z6MkiR65uv3yZXrHuU2tjGQzZF5hyqZBBQBakquuTWu6ML9e",
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425",
+    "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+    "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+    "deliveredBody": "{\"report\":\"42 rows checked\"}",
+    "paymentRequired": {
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811"
+    }
+   },
+   "settlement": {
+    "deliveryProof": {
+     "type": "attestation",
+     "attester": "0x9e126bb2c99597fa19caaf17aeb1253d827eea35",
+     "attestationResult": "met",
+     "contentHash": "0x7a563cd8b3f329dd3f250ef8e276d3a0e19e950179245d96110eb03628509dec",
+     "criteriaHash": "0xd7bf8189cf4966b45db6709d814fd34f41228ff1bc091e7a5b1149ffd2c9b811",
+     "settleTx": "0x829212a006fd619fbbafdb7ade123985bdadd15773317a460019d5814b276e9c",
+     "requestNonce": "0x654e2c87d7820cbeb1b5b550f43166549582b5b353e00e277283bfc72dadf1b4",
+     "attesterSignature": "0x5893ae347a6cf48347083ff7bfbb19d4fa082ccef4811af5743ef3422c195b0e6e0f5a1776829338c3e093deae45ea9cf34733c98d57ba651b7b894efbddccac1c"
+    },
+    "interactionId": "0x6d96c83a7d043c04b78958c87799e6fd14a94b27a119bcf9bca3cef74a30d425"
+   },
+   "expect": {
+    "usable": true,
+    "counts_as_independent": false,
+    "criteria": "verifier_absent"
+   }
   }
  ]
 }
