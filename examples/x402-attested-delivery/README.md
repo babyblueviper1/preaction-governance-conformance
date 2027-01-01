@@ -1,10 +1,12 @@
-# When does a delivery attestation count? (x402 agent-trust, draft v0.7)
+# When does a delivery attestation count? (x402 agent-trust, draft v0.8)
 
 [x402 pull request #4868](https://github.com/x402-foundation/x402/pull/4868) lets a server show that somebody else checked
 the delivery. A client then has to decide two things: can I use this attestation, and does it count as independent?
 
 `cases.json` has 17 signed cases for that decision, written against
-[draft v0.7 at `7d60a53`](https://github.com/otion3c-debug/x402/blob/7d60a53f9dfdebef777d5bf374e94d58d2eee954/specs/extensions/extension-agent-trust.md).
+draft v0.7 and checked again against
+[draft v0.8 at `c8ec74b`](https://github.com/otion3c-debug/x402/blob/c8ec74b12e63e9c9eddab83499d41cb784619643/specs/extensions/extension-agent-trust.md).
+The cases did not change between the two.
 
 ```
 pip install cryptography eth-account
@@ -23,12 +25,11 @@ python3 check.py
 
 Four cases had no expected `criteria` state against v0.6, because the draft didn't say. v0.7 answers all four.
 
-**Our reading, not the draft's words**, in two places:
+Two cases were our reading of v0.7 and are in the text since v0.8: `other_bytes` (a `contentHash` mismatch makes the attestation
+unusable) and `address_is_pay_to_in_lower_case` (addresses are compared as 20 bytes).
 
-- `other_bytes`: the attester looked at other bytes than the ones delivered. The table in 3.4 lists the mismatches that make an
-  attestation unusable, and `contentHash` is not among them. We expect `unverified`; taken literally, the table gives `verified`.
-- `address_is_pay_to_in_lower_case`: we compare addresses as 20 bytes. A comparison of the two strings would count the paid
-  party's own attestation as independent.
+**Still our reading in v0.8:** `no_criteria_before_payment`. 3.3 calls that attestation unusable and gives an unusable one `unverified`;
+the table of states in 3.4 gives `verifier_absent` when no `criteriaHash` was published. We follow 3.4.
 
 **Not covered:** `serverSignature`, reading the chain to confirm `settleTx` and the nonce, contract accounts as attesters
 (ERC-1271), and one party holding both a DID and an address. All values and keys are made up.
