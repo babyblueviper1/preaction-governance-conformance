@@ -1,0 +1,626 @@
+{
+ "draft": "x402-foundation/x402#4868",
+ "draft_commit": "c8ec74b12e63e9c9eddab83499d41cb784619643",
+ "draft_version": "0.8",
+ "proposed_rule": "https://github.com/x402-foundation/x402/pull/4868",
+ "note": "`level` follows the proposed reviewer rule. `level_by_v0_8` follows the text of v0.8, which has no such rule.",
+ "cases": [
+  {
+   "name": "accepted_reviewer",
+   "why": "A reviewer on the client's own list signed for this wallet, and the sign-off has not expired.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x6084f61bf4b12e2c6f9bf865f7e301c0874293657b3659f37e9d4b1d39d93da96b39fe58dcbdabe08ad0fc754552e38291d009b6ec1e99ed5aee12c6fe38d301"
+   },
+   "expect": {
+    "level": 4,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "last_second",
+   "why": "The same sign-off at the exact second of validUntil. It expires after that time, not at it.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1798761600,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x6084f61bf4b12e2c6f9bf865f7e301c0874293657b3659f37e9d4b1d39d93da96b39fe58dcbdabe08ad0fc754552e38291d009b6ec1e99ed5aee12c6fe38d301"
+   },
+   "expect": {
+    "level": 4,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "expired",
+   "why": "One second later. The level falls back to what the other evidence supports.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1798761601,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x6084f61bf4b12e2c6f9bf865f7e301c0874293657b3659f37e9d4b1d39d93da96b39fe58dcbdabe08ad0fc754552e38291d009b6ec1e99ed5aee12c6fe38d301"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "another_wallet",
+   "why": "The reviewer signed for another wallet.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x3333333333333333333333333333333333333333",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x7be5b8671761ff74778474b78db88545bbae2c481de58d81d89ab761f588efb4d4e5ad02d6bcacaff3c549d14d0b45885d803c575419b26610a911e413d3a30c"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "changed_after_signing",
+   "why": "validUntil was moved a year later after the reviewer signed.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1798761601,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1830297600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x6084f61bf4b12e2c6f9bf865f7e301c0874293657b3659f37e9d4b1d39d93da96b39fe58dcbdabe08ad0fc754552e38291d009b6ec1e99ed5aee12c6fe38d301"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "confirms_level_3",
+   "why": "An accepted reviewer signed, but confirmed level 3. That is not a level 4 sign-off.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 3,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x221ff4e50966b840968d708dbc490d030a2848871feaaacbd4ffe9dbfb5a22f583fa6cf40236721842b3eadeb5b096f0a0450884233d1e8b6a8fe4453fd2f701"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "signed_by_another_key",
+   "why": "The object names the accepted reviewer, but another key signed it.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x508529429fe1de66c0edeb3874877153a57d84030f1aa1f7991c7ceec8451a449307faf518c80109d36a0b87382f5e567e687c536b6d4a76d1d4b1d24c021b0b"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "url_publishes_another_key",
+   "why": "The signature holds for the key in `reviewer`, but reviewerKeyUrl publishes a different key.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://reviewer.example/keys/signoff.json": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://reviewer.example/keys/signoff.json",
+    "signature": "0x6084f61bf4b12e2c6f9bf865f7e301c0874293657b3659f37e9d4b1d39d93da96b39fe58dcbdabe08ad0fc754552e38291d009b6ec1e99ed5aee12c6fe38d301"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "names_the_accepted_reviewer_but_publishes_its_own_key",
+   "why": "The object names the accepted reviewer. Another key signed it, and reviewerKeyUrl publishes that other key, so the signature holds for the published key.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://stranger.example/keys/signoff.json": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+    "reviewerKeyUrl": "https://stranger.example/keys/signoff.json",
+    "signature": "0x77071b2876266a980f776242e4773f75f081046ec5d105e9b7c8c051e76ba86cc6cc8305b6422f7045f263c76347d303565a1473508bf09faae7ef3de1e88a07"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 2
+   }
+  },
+  {
+   "name": "signed_by_the_agent_and_on_the_list",
+   "why": "The agent signed for itself, and the client has the agent's key on its list.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+     "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3"
+    ],
+    "keysFetched": {
+     "https://agent.example/keys/reviewer.json": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "reviewerKeyUrl": "https://agent.example/keys/reviewer.json",
+    "signature": "0x6f421ae3fec894cf476ab108ebcf411e3d9eabdf7162a9fa3e67b8f18713e8134c7f943b2c5d3d0b794dd6ca1b5a0e27d4a2d1a524188f87ee9c8308af043008"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "signed_by_the_agent",
+   "why": "The agent made the sign-off with its own key and published that key on its own domain.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://agent.example/keys/reviewer.json": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "reviewerKeyUrl": "https://agent.example/keys/reviewer.json",
+    "signature": "0x6f421ae3fec894cf476ab108ebcf411e3d9eabdf7162a9fa3e67b8f18713e8134c7f943b2c5d3d0b794dd6ca1b5a0e27d4a2d1a524188f87ee9c8308af043008"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "signed_by_the_operator_and_on_the_list",
+   "why": "The agent's operator signed. The client has the operator on its list, but the operator can't review its own agent.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+     "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+    ],
+    "keysFetched": {
+     "https://agent.example/keys/reviewer.json": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31",
+    "reviewerKeyUrl": "https://agent.example/keys/reviewer.json",
+    "signature": "0x31ffdc367e6c0d9989b685cc1a3723604d8d2dec50021747119ba998bdd2f57486d656baefb9e289403317d3a15447458bb28db066388266736fbdb84e890f07"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "signed_by_the_server_and_on_the_list",
+   "why": "The server signed. The client has the server on its list, but the server can't be the reviewer.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien",
+     "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9"
+    ],
+    "keysFetched": {
+     "https://server.example/keys/signoff.json": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+    "reviewerKeyUrl": "https://server.example/keys/signoff.json",
+    "signature": "0x99f08458ea7393a4e3027e8c6c677b2678911b77e8be3d7056735ef4a75cdf94dd775bc10e0fb9c11471ada1e9a6f36f1e623f7156a53c9746d92ba64548fb0c"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "reviewer_the_client_does_not_know",
+   "why": "A good signature by somebody the client has never accepted.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control",
+    "domain-binding"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://stranger.example/keys/signoff.json": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U",
+    "reviewerKeyUrl": "https://stranger.example/keys/signoff.json",
+    "signature": "0xc0db688200c33c0ba2543248e504d57c6d8bb26d1805db485db6c5049c6886f6eca62d694d05cd5b0e2de41b6ba31fc2376fc25a62dcfa3efcadbe457324ef0b"
+   },
+   "expect": {
+    "level": 2,
+    "level_by_v0_8": 4
+   }
+  },
+  {
+   "name": "unknown_reviewer_and_only_key_control",
+   "why": "The same, and the only other evidence is key control.",
+   "agent": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "key": "did:key:z6MktBTPXzztVhKVkXkgBm3h9Uh6fU2gqPsRRx8Sra9ZgAt3",
+    "operator": "did:key:z6MkgFEV96M37Dry7uiQ5GFMTLr69kmATo6U7jD9Azuc8C31"
+   },
+   "server": "did:key:z6MkiCbMh5YJeFunCPpV9281kKWgytWC1CDYWu4XXqJbTDS9",
+   "otherEvidence": [
+    "key-control"
+   ],
+   "client": {
+    "now": 1790000000,
+    "acceptedReviewers": [
+     "did:key:z6MkfBkE6QzEjCcuGXWMYBECytPeNoCDVUWurUJpbQxE8ien"
+    ],
+    "keysFetched": {
+     "https://stranger.example/keys/signoff.json": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U"
+    }
+   },
+   "signoff": {
+    "agentWallet": "0x1111111111111111111111111111111111111111",
+    "levelConfirmed": 4,
+    "evidenceChecked": [
+     "key-control",
+     "domain-binding",
+     "human-interview"
+    ],
+    "reviewedAt": 1767225600,
+    "validUntil": 1798761600,
+    "reviewer": "did:key:z6MkroTzFHkMsXf56hoiSHp4Ngpj7V57tpX9PJJbjFLeL99U",
+    "reviewerKeyUrl": "https://stranger.example/keys/signoff.json",
+    "signature": "0xc0db688200c33c0ba2543248e504d57c6d8bb26d1805db485db6c5049c6886f6eca62d694d05cd5b0e2de41b6ba31fc2376fc25a62dcfa3efcadbe457324ef0b"
+   },
+   "expect": {
+    "level": 1,
+    "level_by_v0_8": 4
+   }
+  }
+ ]
+}

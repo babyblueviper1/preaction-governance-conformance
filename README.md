@@ -126,6 +126,7 @@ its claim from bytes and is wired into CI.
 | [`cross-layer-call-digest-vectors`](examples/cross-layer-call-digest-vectors) | microsoft/autogen#7405 (giskard09's `action_ref`/`authorization_ref`, reference confirmed by author) joined with our own `call_digest` convention — provider/gate agreement on the same call, a rewrite visible at two independent digest layers, and a `not_reached` marker (our own shipped `governed_workbench.py` shape) for a call that never reached an inner layer at all |
 | [`sold-agent`](examples/sold-agent) | an agent changes owner: its HCS-14 identifier before and after the sale, and six ERC-8373 outcomes for the key record, decided by the checker published with that ERC (pinned, unmodified) |
 | [`x402-attested-delivery`](examples/x402-attested-delivery) | 17 signed cases for x402's draft agent-trust extension (v0.7): when a delivery attestation is usable, and when it counts as independent |
+| [`x402-reviewer-signoff`](examples/x402-reviewer-signoff) | 15 signed cases for level 4 in the same draft (v0.8): when a named reviewer's sign-off counts, with and without the proposed rule on who may review |
 | [`x402-outside-verdict`](examples/x402-outside-verdict) | 27 cases for the proposed x402 outside-verdict extension: which digest and which reason code a verdict must carry when nothing, an empty file or a late file arrived |
 
 Each is the executable form of a thread the suite tracks — "conformant" means *recomputes*, never *we say so*.
